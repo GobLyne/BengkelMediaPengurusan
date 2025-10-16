@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Acumatica xRP Libraries Reference & Examples</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --border: #d9dee4;
+      --accent: #3498db;
+      --accent-alt: #2c3e50;
+      --code-bg: #272822;
+      --code-fg: #f8f8f2;
+      --muted: #5f6b7a;
+      --radius: 10px;
+      --shadow: 0 2px 4px rgba(0,0,0,0.06);
+      --shadow-lg: 0 6px 18px -6px rgba(0,0,0,0.15);
+      --mono: SFMono-Regular,Consolas,Monaco,monospace;
+    }
+    body { font-family: system-ui, Arial, sans-serif; margin: 24px; line-height: 1.55; background: var(--bg); color: #2d3436; }
+    h1 { color: var(--accent-alt); margin-bottom: .3rem; }
+    h1 small { display:block; font-size:.55em; font-weight:500; color: var(--muted); margin-top: .35rem; margin-bottom: 25px; }
+    nav { background: var(--card); border:1px solid var(--border); padding:14px 18px; border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom:22px; }
+    nav strong { display:block; margin-bottom:6px; letter-spacing:.5px; font-size:.8rem; color: var(--accent-alt); }
+    nav ul { columns: 2 320px; margin:0; padding:0; list-style:none; }
+    nav li { margin:4px 0; }
+    nav a { text-decoration:none; color: var(--accent); font-weight:500; }
+    nav a:hover { text-decoration:underline; }
+    .library { background: var(--card); border:1px solid var(--border); padding:18px 20px 20px; margin-bottom:20px; border-radius: var(--radius); box-shadow: var(--shadow); position:relative; }
+    .library:hover { box-shadow: var(--shadow-lg); }
+    .library h2 { margin:0 0 .4rem; font-size:1.25rem; color: var(--accent-alt); }
+    .lib-sub { font-size:.8rem; text-transform:uppercase; letter-spacing:.7px; color: var(--muted); margin-bottom:.75rem; }
+    .tags { margin:.3rem 0 .8rem; font-size:.7rem; }
+    .tag { display:inline-block; background:#eef4fb; color:#1f5d85; padding:2px 7px 3px; border-radius:20px; margin:0 6px 6px 0; font-weight:500; letter-spacing:.3px; }
+    ul { margin: 10px 0 10px 18px; padding:0; }
+    li { margin:4px 0; }
+    code { background: #eef1f5; padding:2px 5px; border-radius:5px; font-family: var(--mono); font-size:.85em; word-break: break-all; overflow-wrap: break-word; }
+    pre { background: var(--code-bg); color: var(--code-fg); padding:14px 16px; border-radius: var(--radius); overflow:auto; font-size:.8rem; line-height:1.4; box-shadow: inset 0 0 0 1px #00000010; }
+    pre code { background:transparent; padding:0; color:inherit; }
+    .use-case { background: linear-gradient(135deg,#f0f7ff,#ffffff); border:1px solid #d2e7f7; border-left:4px solid var(--accent); padding:10px 12px; border-radius: var(--radius); margin-top:12px; font-size:.9rem; }
+  .analogy { background:#eefcf4; border:1px solid #b9ecd4; border-left:4px solid #27ae60; padding:10px 12px; border-radius: var(--radius); margin-top:10px; font-size:.85rem; }
+    details { margin-top:10px; }
+    details summary { cursor:pointer; font-weight:600; color: var(--accent); }
+    .examples-grid { display:grid; gap:16px; margin-top:10px; }
+    .example-box { background:#1e272e; color:#d2dae2; padding:12px 14px; border-radius:8px; font-size:.75rem; position:relative; }
+    .footnote { font-size:.7rem; color: var(--muted); margin-top:4px; }
+    .inline-note { font-size:.75rem; color: var(--muted); }
+    .level { font-size:.6rem; font-weight:600; letter-spacing:.5px; border:1px solid var(--border); padding:2px 6px 3px; border-radius:4px; background:#fafbfc; margin-left:6px; }
+    .critical { background:#ffe9e6; border-color:#ffb6a8; }
+    .highlight { background:#fff8d6; }
+    .quick-ref { background:#fffceb; border:1px solid #f4e7a5; padding:12px 14px; border-radius: var(--radius); font-size:.8rem; margin-bottom: 10px;}
+    a.anchor { text-decoration:none; color:inherit; }
+    .top-link { position:fixed; bottom:18px; right:18px; background:var(--accent-alt); color:#fff; padding:10px 14px; border-radius:30px; font-size:.7rem; font-weight:600; text-decoration:none; box-shadow: var(--shadow-lg); }
+    .top-link:hover { background:#1a2530; }
+    @media (max-width:740px) {
+      nav ul { columns:1; }
+      body { margin:14px; }
+      .examples-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Acumatica xRP Libraries <small>Practical rundown with when & how to use each assembly</small></h1>
+  <nav>
+    <strong>Quick Navigation</strong>
+    <ul>
+      <li><a href="#px-common">PX.Common.dll</a></li>
+      <li><a href="#px-common-std">PX.Common.Std.dll</a></li>
+      <li><a href="#px-cs-contracts">PX.CS.Contracts.dll</a></li>
+      <li><a href="#px-data">PX.Data.dll</a></li>
+      <li><a href="#px-data-bql-fluent">PX.Data.BQL.Fluent.dll</a></li>
+      <li><a href="#px-objects">PX.Objects.dll</a></li>
+      <li><a href="#px-data-workflowapi">PX.Data.WorkflowAPI.dll</a></li>
+      <li><a href="#px-web-ui">PX.Web.UI.dll</a></li>
+      <li><a href="#px-sm">PX.SM.dll</a></li>
+      <li><a href="#px-api">PX.Api.dll & ContractBased</a></li>
+      <li><a href="#px-reports">PX.Reports*.dll</a></li>
+      <li><a href="#px-export">PX.Export.dll</a></li>
+      <li><a href="#px-tm">PX.TM.dll</a></li>
+    </ul>
+  </nav>
+
+  <div class="quick-ref">
+    <strong>Guideline:</strong> Only reference what you need. <em>Core minimum for most customizations:</em> <code>PX.Data</code>, <code>PX.Objects</code>, optionally <code>PX.Data.BQL.Fluent</code>. Pull in others for a specific capability (workflow, reports, endpoints, UI controls, etc.).
+  </div>
+
+  <!-- PX.Common.dll -->
+  <section class="library" id="px-common">
+    <h2><a class="anchor" href="#px-common">PX.Common.dll</a></h2>
+    <div class="lib-sub">General framework utilities & infrastructure helpers</div>
+    <div class="tags">
+      <span class="tag">Logging</span><span class="tag">Tracing</span><span class="tag">Localization</span><span class="tag">Config</span>
+    </div>
+    <ul>
+      <li><strong>Tracing & Diagnostics:</strong> <code>PXTrace.WriteInformation / Error / Warning</code></li>
+      <li><strong>Localization helpers:</strong> <code>PXMessages.Localize</code>, message formatting, pluralization.</li>
+      <li><strong>Reflection & type utilities:</strong> Type caching, safe conversions.</li>
+      <li><strong>Background operations:</strong> <code>PXLongOperation.StartOperation</code> (shared patterns).</li>
+      <li><strong>Caching & timing:</strong> Utility classes for performance or scheduling patterns.</li>
+    </ul>
+    <div class="use-case"><strong>When:</strong> You need tracing, long operations, config flags, message localization, or generic helpers not tied to data access.</div>
+  <div class="analogy"><strong>Analogy:</strong> Think of it as the <em>utility belt</em> of a technician: flash‑light (logging), multi‑tool (conversion), labels & markers (localization/messages). You grab it whenever you do any job, but it isn’t the building itself.</div>
+    <details><summary>Examples</summary>
+      <div class="examples-grid">
+        <pre class="example-box"><code>// Logging inside a graph extension
+PXTrace.WriteInformation($"Processing SOOrder {doc.OrderNbr}");
+
+// Localized message
+throw new PXException(PXMessages.LocalizeFormatNoPrefix(
+    "SO Order {0} is locked by user {1}", doc.OrderNbr, PXLogin.ExtractUsername(lockInfo)));</code></pre>
+        <pre class="example-box"><code>// Long-running operation (server side async pattern)
+PXLongOperation.StartOperation(Base, () =>
+{
+    // Heavy processing or external calls
+    ProcessAll();
+    PXTrace.WriteInformation("Batch complete");
+});</code></pre>
+      </div>
+    </details>
+  </section>
+
+  <!-- PX.Common.Std.dll -->
+  <section class="library" id="px-common-std">
+    <h2><a class="anchor" href="#px-common-std">PX.Common.Std.dll</a></h2>
+    <div class="lib-sub">Slim subset of PX.Common (minimal footprint)</div>
+    <ul>
+      <li>Essential primitives: small logging + base utility types.</li>
+      <li>Used by lower-level components that must avoid heavier dependencies.</li>
+      <li>Rarely referenced directly in standard customizations.</li>
+    </ul>
+    <div class="use-case"><strong>When:</strong> Building very low-level helper assemblies or isolating utilities with minimal dependency graph.</div>
+  <div class="analogy"><strong>Analogy:</strong> A <em>travel-sized essentials kit</em>. Only toothbrush, mini soap, and a tiny comb—use it when you don’t want to lug the whole backpack (PX.Common).</div>
+  </section>
+
+  <!-- PX.CS.Contracts.dll -->
+  <section class="library" id="px-cs-contracts">
+    <h2><a class="anchor" href="#px-cs-contracts">PX.CS.Contracts.dll</a></h2>
+    <div class="lib-sub">Core services (features, currency, localization contracts)</div>
+    <ul>
+      <li><strong>Features & licensing:</strong> <code>PXAccess.FeatureInstalled&lt;FeaturesSet.xFeature&gt;</code></li>
+      <li><strong>Currencies & locales:</strong> Underlying interfaces for multi-currency formatting.</li>
+      <li><strong>Constants & enums:</strong> Shared symbolic identifiers.</li>
+    </ul>
+    <div class="use-case"><strong>When:</strong> You must gate logic behind a feature flag or adapt behavior to enabled modules (e.g., Projects, Multicurrency).</div>
+  <div class="analogy"><strong>Analogy:</strong> The building’s <em>breaker panel & switchboard</em>. Each feature is a circuit breaker: if it’s on, lights (functionality) work; if off, your code must not rely on it.</div>
+    <details><summary>Examples</summary>
+      <pre class="example-box"><code>if (!PXAccess.FeatureInstalled&lt;FeaturesSet.projectModule&gt;())
+    throw new PXException("Project feature required.");</code></pre>
+    </details>
+  </section>
+
+  <!-- PX.Data.dll -->
+  <section class="library" id="px-data">
+    <h2><a class="anchor" href="#px-data">PX.Data.dll</a></h2>
+    <div class="lib-sub">Core xRP engine: DACs, Graphs, Attributes, BQL</div>
+    <div class="tags"><span class="tag">Mandatory</span><span class="tag">DAC</span><span class="tag">Graph</span><span class="tag">BQL</span></div>
+    <ul>
+      <li>Defines <strong>Data Access Classes (DACs)</strong> = table mappings.</li>
+      <li>Provides <strong>Graphs</strong> (PXGraph) for transaction & UI logic.</li>
+      <li><strong>Classic BQL</strong> providers (typed static query language).</li>
+      <li><strong>Attributes</strong>: <code>[PXDBString]</code>, <code>[PXUIField]</code>, <code>[PXSelector]</code>, etc.</li>
+      <li>Cache events: <code>RowSelected</code>, <code>FieldUpdated</code>, etc.</li>
+      <li>Transactions & context: <code>PXTransactionScope</code>, <code>PXDatabase</code>.</li>
+    </ul>
+    <div class="use-case"><strong>When:</strong> Always. Every customization touching data/UI logic uses this assembly.</div>
+  <div class="analogy"><strong>Analogy:</strong> The <em>foundation, wiring, and plumbing</em> of a house. All rooms (modules) sit on it and all flows (data, events) go through it. You never build a room without the structure.</div>
+    <details open><summary>Examples (DAC + Graph + Event)</summary>
+      <div class="examples-grid">
+        <pre class="example-box"><code>// Simple DAC
+[PXCacheName("Demo Config")]
+public class DemoConfig : IBqlTable {
+  #region ConfigID
+  [PXDBIdentity]
+  public virtual int? ConfigID { get; set; }
+  public abstract class configID : PX.Data.BQL.BqlInt.Field&lt;configID&gt; { }
+  #endregion
+
+  #region Key
+  [PXDBString(30, IsKey = true, IsUnicode = true)]
+  [PXUIField(DisplayName = "Key")]
+  public virtual string Key { get; set; }
+  public abstract class key : PX.Data.BQL.BqlString.Field&lt;key&gt; { }
+  #endregion
+}</code></pre>
+        <pre class="example-box"><code>// Graph with view
+public class DemoConfigMaint : PXGraph<DemoConfigMaint> {
+  public PXSelect<DemoConfig> Configs;
+
+  protected void _(Events.RowSelected<DemoConfig> e) {
+    PXUIFieldAttribute.SetEnabled<DemoConfig.key>(e.Cache, e.Row, true);
+  }
+}</code></pre>
+        <pre class="example-box"><code>// Classic BQL query
+var rec = PXSelect<DemoConfig, 
+    Where<DemoConfig.key, Equal<Required<DemoConfig.key>>>>
+  .Select(this, "MAIN");</code></pre>
+      </div>
+    </details>
+  </section>
+
+  <!-- PX.Data.BQL.Fluent.dll -->
+  <section class="library" id="px-data-bql-fluent">
+    <h2><a class="anchor" href="#px-data-bql-fluent">PX.Data.BQL.Fluent.dll</a></h2>
+    <div class="lib-sub">Modern Fluent BQL (improved readability)</div>
+    <ul>
+      <li>Fluent chaining syntax: <code>SelectFrom&lt;DAC&gt;.Where&lt;...&gt;.View.Select(...)</code></li>
+      <li>Safer & discoverable with IntelliSense.</li>
+      <li>Supports joins: <code>InnerJoin&lt;Other&gt;</code>, aggregates: <code>AggregateTo&lt;Sum&lt;...&gt;&gt;</code>.</li>
+      <li>Parameterized values: <code>@P.As&lt;Type&gt;</code>.</li>
+      <li>Coexists with classic BQL; both compile to same engine.</li>
+    </ul>
+    <div class="use-case"><strong>When:</strong> Writing new queries or refactoring complex legacy static BQL.</div>
+  <div class="analogy"><strong>Analogy:</strong> Like using a <em>modern GPS route planner</em> instead of unfolding an old paper map (classic BQL). Same destination, but clearer directions and easier to tweak.</div>
+    <details><summary>Examples (select, join, aggregate)</summary>
+      <div class="examples-grid">
+        <pre class="example-box"><code>// Simple filtered select
+var active = SelectFrom<InventoryItem>
+  .Where<InventoryItem.itemStatus.IsEqual<@P.AsString>>
+  .View.Select(this, INItemStatus.Active);
+</code></pre>
+        <pre class="example-box"><code>// Join example
+var lines = SelectFrom<SOLine>
+  .InnerJoin<SOOrder>
+    .On<SOOrder.orderNbr.IsEqual<SOLine.orderNbr>
+      .And<SOOrder.orderType.IsEqual<SOLine.orderType>>>
+  .Where<SOLine.inventoryID.IsEqual<@P.AsInt>>
+  .View.Select(this, inventoryID);</code></pre>
+        <pre class="example-box"><code>// Aggregate sum by customer
+var totals = SelectFrom<ARInvoice>
+  .Where<ARInvoice.released.IsEqual<True>>
+  .AggregateTo<GroupBy<ARInvoice.customerID>, Sum<ARInvoice.curyDocBal>>
+  .View.Select(this);</code></pre>
+      </div>
+    </details>
+  </section>
+
+  <!-- PX.Objects.dll -->
+  <section class="library" id="px-objects">
+    <h2><a class="anchor" href="#px-objects">PX.Objects.dll</a></h2>
+    <div class="lib-sub">ERP domain (AR, AP, SO, PO, IN, PM, CRM, etc.)</div>
+    <div class="tags"><span class="tag">ERP</span><span class="tag">Business Logic</span><span class="tag">Extensions</span></div>
+    <ul>
+      <li>All standard module DACs + Graphs (e.g., <code>SOOrderEntry</code>, <code>ARInvoiceEntry</code>).</li>
+      <li>Business constants & enumerations (order types, statuses).</li>
+      <li>Helper classes for taxes, pricing, inventory availability, posting.</li>
+    </ul>
+    <div class="use-case"><strong>When:</strong> Extending or consuming standard ERP business logic (SO, AR, AP, Inventory, etc.).</div>
+  <div class="analogy"><strong>Analogy:</strong> Fully furnished <em>prefab rooms</em> (Accounting office, Warehouse, Sales counter). You customize decor or add a side door—you don’t rebuild the entire room from concrete.</div>
+    <details><summary>Examples (graph extension & field override)</summary>
+      <div class="examples-grid">
+        <pre class="example-box"><code>// Extend Sales Order entry
+public class SOOrderEntryExt : PXGraphExtension<SOOrderEntry> {
+  protected void _(Events.RowSelected<SOOrder> e) {
+    if (e.Row == null) return;
+    if (e.Row.Hold == true)
+      PXUIFieldAttribute.SetWarning<SOOrder.customerID>(e.Cache, e.Row,
+        "Order on hold – verify customer credit.");
+  }
+}</code></pre>
+        <pre class="example-box"><code>// Default value override
+protected void _(Events.FieldDefaulting<SOLine, SOLine.curyUnitPrice> e) {
+  if (e.Row == null) return;
+  e.NewValue = (decimal?)e.NewValue * 0.95m; // apply 5% discount
+}</code></pre>
+      </div>
+    </details>
+  </section>
+
+  <!-- PX.Data.WorkflowAPI.dll -->
+  <section class="library" id="px-data-workflowapi">
+    <h2><a class="anchor" href="#px-data-workflowapi">PX.Data.WorkflowAPI.dll</a></h2>
+    <div class="lib-sub">Declarative workflow configuration (modern engine)</div>
+    <ul>
+      <li>Create & modify screen workflows (states, transitions, actions).</li>
+      <li>Fluent builder DSL: <code>context.UpdateScreenConfiguration</code>.</li>
+      <li>Use for customizing state machines instead of legacy automation steps.</li>
+    </ul>
+    <div class="use-case"><strong>When:</strong> Adding states, altering transitions, hiding actions based on state.</div>
+  <div class="analogy"><strong>Analogy:</strong> A <em>traffic control system</em> for documents. You define intersections (states) and lights/signs (conditions & transitions) so records move in the right order.</div>
+    <details><summary>Example (add new state)</summary>
+      <pre class="example-box"><code>public class SOOrderWorkflowExt : PXGraphExtension<SOOrderEntry_Workflow, SOOrderEntry> {
+  public override void Configure(PXScreenConfiguration config) =>
+    config.GetScreenConfigurationContext<SOOrderEntry, SOOrder>()
+      .UpdateScreenConfiguration(c => {
+        var processing = c.GetStateIdentifier&lt;SOOrder.processing&gt;();
+        c.AddState("HOLDREVIEW", state => state
+          .WithFieldStates());
+        c.UpdateDefaultFlow(flow => flow
+          .WithTransition(t => t
+            .From(processing)
+            .To("HOLDREVIEW")
+            .When(conditions => conditions.Row.Hold == true))); });
+}</code></pre>
+    </details>
+  </section>
+
+  <!-- PX.Web.UI.dll -->
+  <section class="library" id="px-web-ui">
+    <h2><a class="anchor" href="#px-web-ui">PX.Web.UI.dll</a></h2>
+    <div class="lib-sub">Web Forms UI controls & rendering layer</div>
+    <ul>
+      <li>Contains ASP.NET controls: <code>PXCGrid</code>, <code>PXDropDown</code>, <code>PXButton</code>.</li>
+      <li>Client events & server control integration.</li>
+      <li>You rarely subclass these; mostly for advanced UI customization packages.</li>
+    </ul>
+    <div class="use-case"><strong>When:</strong> Building custom ASPX pages with bespoke control behavior beyond attributes.</div>
+  <div class="analogy"><strong>Analogy:</strong> The <em>furniture & layout pieces</em> in a showroom. Most times you rearrange existing furniture (attributes); only sometimes you craft a special display piece (custom control).</div>
+    <details><summary>Example (custom page control tweak)</summary>
+      <pre class="example-box"><code>// Code-behind snippet (ASPX partial class)
+protected void Page_Load(object sender, EventArgs e) {
+  PXButton myBtn = this.form.FindControl("edProcess") as PXButton;
+  if (myBtn != null) myBtn.ToolTip = "Process with custom logic";
+}</code></pre>
+    </details>
+  </section>
+
+  <!-- PX.SM.dll -->
+  <section class="library" id="px-sm">
+    <h2><a class="anchor" href="#px-sm">PX.SM.dll</a></h2>
+    <div class="lib-sub">System management (users, roles, notifications)</div>
+    <ul>
+      <li>User, role, preference handling objects.</li>
+      <li>Email notification processing, attachments, file maintenance.</li>
+      <li>Access to <code>UploadFileMaintenance</code> for files.</li>
+    </ul>
+    <div class="use-case"><strong>When:</strong> Working with users, uploaded files, or sending/queuing system notifications programmatically.</div>
+  <div class="analogy"><strong>Analogy:</strong> The building’s <em>security desk & mailroom</em>. It badges people in (users/roles) and stores parcels & documents (files, notifications).</div>
+    <details><summary>Examples</summary>
+      <div class="examples-grid">
+        <pre class="example-box"><code>// Save a file linked to a note
+var fileMaintenance = PXGraph.CreateInstance<UploadFileMaintenance>();
+PX.SM.PXNoteAttribute.AttachFile(Base.Caches[typeof(SOOrder)], order,
+  fileMaintenance.SaveFile(new PX.SM.PX.SMFile(){ Name = "readme.txt" }));</code></pre>
+      </div>
+    </details>
+  </section>
+
+  <!-- PX.Api + ContractBased -->
+  <section class="library" id="px-api">
+    <h2><a class="anchor" href="#px-api">PX.Api.dll & PX.Api.ContractBased.dll</a></h2>
+    <div class="lib-sub">Endpoint infrastructure (SOAP + Contract-Based REST)</div>
+    <ul>
+      <li><strong>PX.Api.dll:</strong> Legacy / SOAP API runtime, screen-based schema.</li>
+      <li><strong>PX.Api.ContractBased.dll:</strong> New contract-based (entity) REST endpoints.</li>
+      <li>Create custom endpoint extensions & projections.</li>
+      <li>Manipulate filters, expansions, and custom fields.</li>
+    </ul>
+    <div class="use-case"><strong>When:</strong> Publishing data externally or customizing exposed entities for integrations.</div>
+  <div class="analogy"><strong>Analogy:</strong> Your company’s <em>shipping & receiving dock</em>. Inside (PX.Objects) things have rich structure; at the dock you present clean, labeled packages (endpoint contracts) to partners.</div>
+    <details><summary>Example (projection DAC for an endpoint)</summary>
+      <pre class="example-box"><code>// Projection for exposing a flattened view
+[PXProjection(typeof(Select2<SOOrder,
+  LeftJoin<Customer, On<Customer.bAccountID, Equal<SOOrder.customerID>>>>))]
+public class SOOrderCustomerView : IBqlTable {
+  [PXDBString(IsKey=true, BqlField=typeof(SOOrder.orderNbr))]
+  public string OrderNbr { get; set; }
+  public abstract class orderNbr : BqlString.Field<orderNbr> { }
+
+  [PXDBString(BqlField=typeof(Customer.acctCD))]
+  public string CustomerCD { get; set; }
+  public abstract class customerCD : BqlString.Field<customerCD> { }
+}</code></pre>
+    </details>
+  </section>
+
+  <!-- PX.Reports -->
+  <section class="library" id="px-reports">
+    <h2><a class="anchor" href="#px-reports">PX.Reports.dll / PX.Reports.Controls.dll</a></h2>
+    <div class="lib-sub">Report (RDL) runtime & controls</div>
+    <ul>
+      <li>Programmatically trigger report printing / export.</li>
+      <li>Throw <code>PXReportRequiredException</code> to launch report from code.</li>
+      <li>Subreport + parameter handling.</li>
+    </ul>
+    <div class="use-case"><strong>When:</strong> Auto-running or chaining reports (e.g., after release / posting) or customizing runtime report injection.</div>
+  <div class="analogy"><strong>Analogy:</strong> A <em>professional print shop</em>. You supply templates + parameters and it produces polished documents (PDF/Excel) on demand.</div>
+    <details><summary>Example (launch report)</summary>
+      <pre class="example-box"><code>// Launch SO641000 with parameter OrderNbr
+throw new PXReportRequiredException(
+  new Dictionary<string, string>{{"OrderNbr", order.OrderNbr}},
+  "SO641000", "Sales Order Report");</code></pre>
+    </details>
+  </section>
+
+  <!-- PX.Export.dll -->
+  <section class="library" id="px-export">
+    <h2><a class="anchor" href="#px-export">PX.Export.dll</a></h2>
+    <div class="lib-sub">Export scenarios runtime (Excel/CSV schema)</div>
+    <ul>
+      <li>Programmatic access to export providers & mapping.</li>
+      <li>Used rarely; mostly extend export automation.</li>
+    </ul>
+    <div class="use-case"><strong>When:</strong> Automating complex exports or injecting custom transformation logic.</div>
+  <div class="analogy"><strong>Analogy:</strong> A <em>packaging line</em> that takes raw product (data) and boxes it into CSV/Excel so it’s ready for transport elsewhere.</div>
+  </section>
+
+  <!-- PX.TM.dll -->
+  <section class="library" id="px-tm">
+    <h2><a class="anchor" href="#px-tm">PX.TM.dll</a></h2>
+    <div class="lib-sub">Team / Workgroup management</div>
+    <ul>
+      <li>Access workgroup members, ownership routing.</li>
+      <li>Used in assignment maps & approvals.</li>
+    </ul>
+    <div class="use-case"><strong>When:</strong> Customizing assignment logic or visibility based on teams/workgroups.</div>
+  <div class="analogy"><strong>Analogy:</strong> The office <em>team roster & task whiteboard</em>. It decides which group a task is pinned under and who can pick it up.</div>
+    <details><summary>Example (find workgroup)</summary>
+      <pre class="example-box"><code>var wg = PXSelect<EPCompanyTree, 
+  Where<EPCompanyTree.description, Equal<Required<EPCompanyTree.description>>>>
+  .Select(Base, "SALES");</code></pre>
+    </details>
+  </section>
+
+  <div class="library highlight">
+    <h2>Choosing What To Reference</h2>
+    <ul>
+      <li><strong>Always:</strong> <code>PX.Data</code>, plus <code>PX.Objects</code> if you touch ERP DACs.</li>
+      <li><strong>Frequent:</strong> <code>PX.Data.BQL.Fluent</code> (new queries), <code>PX.Data.WorkflowAPI</code> (workflow changes).</li>
+      <li><strong>Conditional:</strong> <code>PX.Api.*</code> for endpoints, <code>PX.Reports*</code> for reports, <code>PX.SM</code> for files/users.</li>
+      <li><strong>Avoid unless needed:</strong> UI / Export / Team modules to keep dependency graph lean.</li>
+    </ul>
+  <div class="analogy"><strong>Analogy:</strong> Packing a <em>backpack</em> for a work trip: Foundation items (PX.Data) always go in. Add specialized tools (Workflow, API, Reports) only if your itinerary requires them—lighter bag, fewer tangles.</div>
+  </div>
+
+  <div class="library critical">
+    <h2>Common Pitfalls</h2>
+    <ul>
+      <li>Referencing <code>PX.Objects</code> only to use constants you could define yourself (adds large dependency).</li>
+      <li>Modifying workflow without matching UI action visibility conditions.</li>
+      <li>Using classic BQL string literals instead of typed fields (increases runtime errors).</li>
+      <li>Throwing generic <code>Exception</code> instead of <code>PXException</code> (loses localization support).</li>
+      <li>Bypassing cache & using <code>PXDatabase</code> directly without reason (skips business logic & events).</li>
+    </ul>
+  </div>
+
+  <footer class="footnote">
+    Last updated: 2025-09-09. This is a practical summary; consult official Acumatica customization guide for deeper internals.
+    <br>
+    <strong>Prepared by Adam Aiman.</strong>
+  </footer>
+  <a class="top-link" href="#top" title="Back to top">TOP</a>
+</body>
+</html>

@@ -1,0 +1,3920 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Campaign Toolkit - Social Media & Communication Guide for Candidates</title>
+  <style>
+    :root {
+      --bg-primary: #ffffff;
+      --bg-secondary: #f8fafc;
+      --bg-card: #ffffff;
+      --text-primary: #1e293b;
+      --text-secondary: #64748b;
+      --text-muted: #94a3b8;
+      --border: #e2e8f0;
+      --border-light: #f1f5f9;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: rgba(37, 99, 235, 0.1);
+      --shadow: rgba(15, 23, 42, 0.08);
+      --radius-sm: 0.375rem;
+      --radius-md: 0.5rem;
+      --radius-lg: 0.75rem;
+    }
+
+    [data-theme="dark"] {
+      --bg-primary: #0d1117;
+      --bg-secondary: #161b22;
+      --bg-card: #21262d;
+      --text-primary: #f0f6fc;
+      --text-secondary: #7d8590;
+      --text-muted: #656d76;
+      --border: #30363d;
+      --border-light: #21262d;
+      --accent: #2f81f7;
+      --accent-hover: #1f6feb;
+      --accent-soft: rgba(47, 129, 247, 0.1);
+      --shadow: rgba(0, 0, 0, 0.5);
+    }
+
+    /* Base styles */
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 clamp(1rem, 3vw, 2rem);
+    }
+
+    .header {
+      background: rgba(255, 255, 255, 0.85);
+      padding-top: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-light);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 12px 32px -24px var(--shadow);
+    }
+
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin: 0;
+      color: var(--text-primary);
+    }
+
+    .logo-icon {
+      width: 2rem;
+      height: 2rem;
+      background: var(--accent);
+      border-radius: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.08), rgba(37, 99, 235, 0.02));
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: clamp(2rem, 5vw, 3.5rem);
+      display: grid;
+      gap: clamp(1.75rem, 3vw, 2.5rem);
+      box-shadow: 0 28px 60px -40px var(--shadow);
+    }
+
+    .hero-content {
+      display: grid;
+      gap: clamp(1.5rem, 3vw, 2.5rem);
+      align-items: start;
+    }
+
+    .hero-text {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(0.75rem, 2vw, 1.25rem);
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255, 255, 255, 0.4);
+      border: 1px solid var(--accent-soft);
+      color: var(--text-primary);
+      font-weight: 600;
+      border-radius: 999px;
+      padding: 0.3rem 0.85rem;
+      font-size: 0.85rem;
+      width: fit-content;
+    }
+
+    [data-theme="dark"] .hero {
+      background: linear-gradient(135deg, #0d1117, rgba(8, 145, 178, 0.12));
+      border-color: var(--border);
+    }
+
+    [data-theme="dark"] .hero-panel {
+      background: rgba(30, 41, 59, 0.85);
+      box-shadow: inset 0 1px 0 rgba(148, 163, 184, 0.08);
+    }
+
+    [data-theme="dark"] .hero-chip {
+      background: rgba(148, 163, 184, 0.1);
+      color: var(--text-secondary);
+    }
+
+    [data-theme="dark"] .context-card {
+      background: #21262d;
+      border-color: var(--border);
+    }
+
+    [data-theme="dark"] .context-link {
+      background: rgba(8, 145, 178, 0.12);
+      color: var(--text-secondary);
+    }
+
+    [data-theme="dark"] .context-link.is-active {
+      background: rgba(8, 145, 178, 0.22);
+      color: var(--accent);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.75rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    /* Theme Toggle */
+    .theme-toggle {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      padding: 0.5rem;
+      cursor: pointer;
+      color: var(--text-secondary);
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.5rem;
+      height: 2.5rem;
+    }
+
+    .theme-toggle:hover {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+
+    [data-theme="dark"] .header {
+      background: #0d1117;
+      border-bottom-color: var(--border-light);
+    }
+
+    /* Hero styling */
+    .hero-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .hero-chip {
+      background: rgba(37, 99, 235, 0.08);
+      border: 1px solid var(--accent-soft);
+      color: var(--accent);
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.875rem;
+      transition: all 0.2s ease;
+    }
+
+    .hero-chip:hover {
+      background: var(--accent-soft);
+      transform: translateY(-1px);
+    }
+
+    .hero-panel {
+      background: rgba(255, 255, 255, 0.6);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: clamp(1.5rem, 3vw, 2rem);
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-checklist {
+      list-style: none;
+      padding: 0;
+      margin: 1rem 0 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .hero-checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      color: var(--text-secondary);
+    }
+
+    .hero-checklist li::before {
+      content: "✓";
+      color: var(--accent);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    /* Context navigation */
+    .context-nav {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+
+    .context-link {
+      background: rgba(37, 99, 235, 0.06);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      text-decoration: none;
+      color: inherit;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .context-link:hover {
+      background: rgba(37, 99, 235, 0.1);
+      border-color: var(--accent-soft);
+      transform: translateY(-2px);
+    }
+
+    .context-label {
+      font-weight: 600;
+      color: var(--text-primary);
+      font-size: 0.95rem;
+    }
+
+    .context-desc {
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+      line-height: 1.4;
+    }
+
+    .section-heading {
+      margin-bottom: 1.5rem;
+    }
+
+    /* Tabs */
+    .tabs-container {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      padding: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .tabs-container::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tabs {
+      display: flex;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      min-width: max-content;
+    }
+
+    .tab {
+      padding: 1rem 1.5rem;
+      cursor: pointer;
+      color: var(--text-secondary);
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      font-weight: 500;
+    }
+
+    .tab.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      background: rgba(59, 130, 246, 0.05);
+    }
+
+    .tab:hover {
+      color: var(--accent);
+      background: rgba(59, 130, 246, 0.05);
+    }
+
+    /* Content */
+    .content {
+      padding: clamp(2rem, 5vw, 3.5rem) 0;
+      min-height: calc(100vh - 200px);
+      display: flex;
+      flex-direction: column;
+      gap: clamp(1.5rem, 3vw, 2.5rem);
+    }
+
+    .tab-content {
+      display: block;
+    }
+
+    .tab-content.active {
+      animation: fadeIn 0.3s ease;
+    }
+
+    section[id],
+    .tab-content[id] {
+      scroll-margin-top: clamp(5rem, 8vw, 6.5rem);
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Cards */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.75rem, 3vw, 2.5rem);
+      margin: 0;
+      box-shadow: 0 24px 48px -32px var(--shadow);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .card:hover {
+      box-shadow: 0 32px 64px -40px var(--shadow);
+      transform: translateY(-4px);
+      border-color: var(--accent-soft);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1rem;
+      gap: 1rem;
+    }
+
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin: 0;
+      color: var(--text-primary);
+    }
+
+    .card-subtitle {
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      margin: 0.25rem 0 0 0;
+    }
+
+    .badge {
+      background: var(--accent);
+      color: white;
+      padding: 0.25rem 0.75rem;
+      border-radius: 1rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+
+    .muted {
+      color: var(--text-secondary);
+    }
+
+    .small {
+      font-size: 0.9rem;
+    }
+
+    /* Module layout */
+    .module-grid {
+      display: grid;
+      gap: 1.5rem;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .module-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: clamp(1.5rem, 2.5vw, 2rem);
+      box-shadow: 0 20px 45px -35px var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .module-card__header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .module-card__header h3 {
+      margin: 0;
+      font-size: 1.3rem;
+      line-height: 1.3;
+    }
+
+    .module-meta {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    .module-section {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .module-section h4 {
+      margin: 0;
+      font-size: 1.1rem;
+    }
+
+    .module-section h5 {
+      margin: 0;
+      font-size: 1rem;
+      color: var(--text-secondary);
+    }
+
+
+    details {
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      margin-bottom: 1.5rem;
+      background: var(--bg-card);
+      box-shadow: 0 2px 6px var(--shadow);
+      overflow: hidden;
+    }
+
+    details summary {
+      list-style: none;
+      padding: 1.25rem 1.5rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      color: var(--text-primary);
+      background: var(--bg-card);
+    }
+
+    details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details[open] summary {
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-secondary);
+    }
+
+    details .template {
+      padding: 1.5rem;
+    }
+
+    .template .code,
+    .template .code-block {
+      margin-top: 1rem;
+    }
+
+    .module-list {
+      margin: 0;
+      padding-left: 1.25rem;
+      color: var(--text-primary);
+    }
+
+    .module-list li {
+      margin-bottom: 0.5rem;
+    }
+
+    .module-actions {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .code {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1rem;
+      font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+      font-size: 0.875rem;
+      overflow-x: auto;
+      position: relative;
+      white-space: pre-line;
+      word-break: break-word;
+    }
+
+    .code+.btn,
+    .code-block+.btn,
+    .code+.btn-copy,
+    .code-block+.btn-copy {
+      align-self: flex-start;
+    }
+
+    pre {
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 0;
+    }
+
+    /* Grid Layout */
+    .grid {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .grid-2 {
+      grid-template-columns: 1fr;
+    }
+
+    .overview-grid {
+      display: grid;
+      gap: 1.5rem;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .overview-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: clamp(1.5rem, 2.5vw, 2rem);
+      box-shadow: 0 20px 45px -35px var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      height: 100%;
+    }
+
+    @media (min-width: 768px) {
+      .grid-2 {
+        grid-template-columns: 2fr 1fr;
+      }
+
+      .hero-content {
+        grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+      }
+
+      .overview-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    /* Lists */
+    .list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .list-item {
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .list-item:last-child {
+      border-bottom: none;
+    }
+
+    .list-number {
+      background: var(--accent);
+      color: white;
+      width: 1.5rem;
+      height: 1.5rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 600;
+      flex-shrink: 0;
+      margin-top: 0.125rem;
+    }
+
+    /* Buttons */
+    .btn {
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-size: 0.875rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--border-light);
+    }
+
+    .btn-copy {
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      padding: 0.5rem 1rem;
+      font-size: 0.75rem;
+    }
+
+    /* Code blocks */
+    .code-block {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      padding: 1rem;
+      font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+      font-size: 0.875rem;
+      overflow-x: auto;
+      position: relative;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+      white-space: pre-line;
+    }
+
+    .code-block pre {
+      margin: 0;
+      padding: 0;
+      white-space: pre-line;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+
+    .toc-card {
+      position: relative;
+      z-index: 1;
+      margin-bottom: 1.5rem;
+    }
+
+    .toc-details {
+      display: block;
+    }
+
+    .toc-details summary {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .toc-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .toc-summary {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .toc-chevron {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      transition: transform 0.25s ease;
+    }
+
+    .toc-details[open] .toc-chevron {
+      transform: rotate(180deg);
+    }
+
+    .toc-details nav {
+      margin-top: 1.25rem;
+    }
+
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .toc-item>a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .toc-item>a::before {
+      content: '•';
+      color: var(--text-secondary);
+      font-weight: 400;
+    }
+
+    .toc-item>a:hover,
+    .toc-subitem>a:hover {
+      text-decoration: underline;
+    }
+
+    .toc-sublist {
+      list-style: none;
+      margin: 0.4rem 0 0 1rem;
+      padding: 0 0 0 0.75rem;
+      border-left: 2px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .toc-subitem>a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .toc-empty {
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+    }
+
+    .back-to-top {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      display: none;
+      box-shadow: 0 10px 30px rgba(59, 130, 246, 0.25);
+      padding-left: 1.25rem;
+      padding-right: 1.25rem;
+      z-index: 120;
+    }
+
+    .back-to-top.show {
+      display: inline-flex;
+    }
+
+    .back-to-top span {
+      font-size: 1rem;
+    }
+
+    @media (max-width: 768px) {
+      .toc-card {
+        position: static;
+      }
+
+      .back-to-top {
+        bottom: 1rem;
+        right: 1rem;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .toc-card {
+        position: sticky;
+        top: 5.5rem;
+        z-index: 60;
+      }
+    }
+
+    .code-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.5rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .code-title {
+      font-weight: 600;
+      color: var(--text-primary);
+      font-size: 0.875rem;
+    }
+
+    /* Expandable sections */
+    .expandable {
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      margin-bottom: 1rem;
+      overflow: hidden;
+      background: var(--bg-card);
+    }
+
+    .expandable-header {
+      padding: 1rem 1.5rem;
+      background: var(--bg-secondary);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      color: var(--text-primary);
+      user-select: none;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    .expandable-header:hover {
+      background: var(--border-light);
+    }
+
+    .expandable-content {
+      padding: 1.5rem;
+      display: none;
+      line-height: 1.6;
+    }
+
+    .expandable.open .expandable-content {
+      display: block;
+    }
+
+    .expandable-icon {
+      margin-left: auto;
+      transition: transform 0.2s ease;
+      font-size: 0.875rem;
+    }
+
+    .expandable.open .expandable-icon {
+      transform: rotate(180deg);
+    }
+
+    /* Search highlighting */
+    .search-highlight {
+      background: yellow;
+      color: black;
+      padding: 0.125rem 0.25rem;
+      border-radius: 0.25rem;
+    }
+
+    [data-theme="dark"] .search-highlight {
+      background: #fbbf24;
+      color: #000;
+    }
+
+    /* Mobile optimizations */
+    @media (max-width: 768px) {
+      .header-content {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .header-controls {
+        justify-content: space-between;
+      }
+
+      .search-container {
+        max-width: none;
+        flex: 1;
+      }
+
+      .card {
+        padding: 1.25rem;
+      }
+
+      .card-header {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .grid {
+        gap: 1rem;
+      }
+
+      .content {
+        padding: 1rem 0;
+      }
+
+      .module-card {
+        padding: 1.25rem;
+      }
+
+      .hero {
+        padding: 1.75rem;
+      }
+
+      .hero-content {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-actions {
+        gap: 0.5rem;
+      }
+
+      .context-nav {
+        grid-template-columns: 1fr;
+      }
+
+      .plan-card {
+        padding: 1rem;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .module-grid {
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      }
+    }
+
+    /* Accessibility */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Focus styles */
+    .tab:focus,
+    .btn:focus,
+    .theme-toggle:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Copy feedback */
+    .copy-feedback {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: var(--text-primary);
+      color: var(--bg-primary);
+      padding: 1rem 2rem;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      z-index: 1000;
+      animation: copyFeedback 2s ease;
+    }
+
+    @keyframes copyFeedback {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.8);
+      }
+
+      20% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+      }
+
+      80% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+      }
+
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.8);
+      }
+    }
+
+    /* No results message */
+    .no-results {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--text-muted);
+    }
+
+    .no-results-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Header -->
+  <div class="header">
+    <div class="container">
+      <div class="header-content">
+        <div class="logo">
+          <div>
+            <h1>Digital Campaign Toolkit</h1>
+            <p class="card-subtitle">Social Media & Communication Guide for Candidates</p>
+          </div>
+        </div>
+
+        <div class="header-controls">
+          <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+            <span id="themeIcon">🌙</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabs removed -->
+
+  <!-- Content -->
+  <div class="container">
+    <div class="content">
+
+      <section class="hero" id="overview">
+        <div class="hero-content">
+          <div class="hero-text">
+            <span class="hero-kicker">Campaign communication toolkit</span>
+            <h2>Digital Campaign Toolkit</h2>
+            <p class="card-subtitle">A comprehensive guide to help election candidates master social media, craft effective messages, create engaging content, and manage media relations — all optimized for mobile devices.</p>
+            <div class="hero-actions">
+              <span class="badge">Phone-first</span>
+            </div>
+          </div>
+          <div class="hero-panel">
+            <h3>📱 How to Use This Guide</h3>
+            <ul class="hero-checklist">
+              <li>Download this HTML file to your phone for offline access</li>
+              <li>Use the copy buttons to quickly grab templates and share them</li>
+              <li>Toggle between light and dark modes for comfortable viewing</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="card context-card" id="context">
+        <div class="section-heading">
+          <h2 class="card-title">Quick Context</h2>
+          <p class="card-subtitle">Jump straight to the section you need while moving between briefings, shoots, and
+            press calls.</p>
+        </div>
+        <nav class="context-nav" aria-label="Quick navigation">
+          <a class="context-link" href="#workflow">
+            <span class="context-label">Field workflow</span>
+            <span class="context-desc">Four-step process &amp; learning goals</span>
+          </a>
+          <a class="context-link" href="#modules">
+            <span class="context-label">Teaching modules</span>
+            <span class="context-desc">Workshop-ready lesson packs</span>
+          </a>
+          <a class="context-link" href="#ai">
+            <span class="context-label">AI workflows</span>
+            <span class="context-desc">Prompts for research &amp; scripting</span>
+          </a>
+          <a class="context-link" href="#hooks">
+            <span class="context-label">Hooks &amp; captions</span>
+            <span class="context-desc">Formulas and tone variations</span>
+          </a>
+          <a class="context-link" href="#production">
+            <span class="context-label">Production guides</span>
+            <span class="context-desc">Photo, video, and editing standards</span>
+          </a>
+          <a class="context-link" href="#media">
+            <span class="context-label">Media playbook</span>
+            <span class="context-desc">Outreach, crisis, and journalist relations</span>
+          </a>
+          <a class="context-link" href="#engagement">
+            <span class="context-label">Engagement boost</span>
+            <span class="context-desc">Ideas, schedules, and growth tactics</span>
+          </a>
+        </nav>
+      </section>
+
+      <section class="card" id="workflow">
+        <div class="section-heading">
+          <h2 class="card-title">Field Workflow &amp; Learning Outcomes</h2>
+          <p class="card-subtitle">Everything the candidate needs at their fingertips, from research to production and
+            outreach.</p>
+        </div>
+
+        <div class="overview-grid">
+          <article class="overview-card">
+            <div>
+              <h3 class="card-title">Rapid Response Workflow</h3>
+              <p class="card-subtitle">Follow this loop from briefing through distribution.</p>
+            </div>
+            <div class="list">
+              <div class="list-item">
+                <div class="list-number">1</div>
+                <div>
+                  <strong>Issue Awareness &amp; Research</strong><br>
+                  <span class="card-subtitle">Identify facts, verify sources, collect quotes using phone apps + AI
+                    prompts</span>
+                </div>
+              </div>
+              <div class="list-item">
+                <div class="list-number">2</div>
+                <div>
+                  <strong>Message &amp; Tone Decision</strong><br>
+                  <span class="card-subtitle">Official statement vs. quick social response vs. rebuttal</span>
+                </div>
+              </div>
+              <div class="list-item">
+                <div class="list-number">3</div>
+                <div>
+                  <strong>Script &amp; Caption Draft</strong><br>
+                  <span class="card-subtitle">Short lines, 1–2 sentence hook, call-to-action</span>
+                </div>
+              </div>
+              <div class="list-item">
+                <div class="list-number">4</div>
+                <div>
+                  <strong>Mobile Video Production</strong><br>
+                  <span class="card-subtitle">Simple setup, 30–90s vertical or horizontal videos</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="overview-card">
+            <div>
+              <h3 class="card-title">Learning Objectives</h3>
+              <p class="card-subtitle">Short course goals</p>
+            </div>
+            <div class="list">
+              <div class="list-item"><span>✓</span><span>Market yourself effectively on social media</span></div>
+              <div class="list-item"><span>✓</span><span>Create attention-grabbing captions and hooks</span></div>
+              <div class="list-item"><span>✓</span><span>Produce short videos professionally</span></div>
+              <div class="list-item"><span>✓</span><span>Map posts and feeds for consistent branding</span></div>
+              <div class="list-item"><span>✓</span><span>Use creativity to increase engagement</span></div>
+              <div class="list-item"><span>✓</span><span>Technical photo &amp; video guidelines</span></div>
+            </div>
+            <button class="btn" onclick="generatePlan()">
+              📅 Generate 7-day Plan
+            </button>
+            <div id="plan" style="margin-top: 1rem;"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="card" id="modules">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">📚 Enhanced Teaching Modules & Workshop Activities</h2>
+            <p class="card-subtitle">Detailed lesson plans with hands-on activities</p>
+          </div>
+        </div>
+
+        <div class="module-grid">
+          <article class="module-card">
+            <div class="module-card__header">
+              <div>
+                <h3>Module A — Social Media Foundations & Strategy</h3>
+                <p class="module-meta">Duration: 45–60 minutes</p>
+              </div>
+            </div>
+            <div class="module-section">
+              <h4>Learning Objectives</h4>
+              <ul class="module-list">
+                <li>Understand the role of social media in modern campaigning</li>
+                <li>Map audience demographics by platform</li>
+                <li>Select the right channels for target voters</li>
+              </ul>
+            </div>
+            <div class="module-section">
+              <h4>Workshop: Platform Priority Matrix</h4>
+              <div class="code">
+                1. List your top 3 voter demographics (age, location, concerns)
+                2. Identify their primary platforms
+                3. Rate 1-5: Your comfort level with each platform
+                4. Choose 2-3 focus platforms (audience fit + capacity)
+
+                Deliverable: Table showing Platform | Audience | Content Type | Posting Frequency
+              </div>
+              <button class="btn-copy" onclick="copyToClipboard('platform-matrix')">📋 Copy Exercise</button>
+              <pre id="platform-matrix" class="sr-only">1. List your top 3 voter demographics (age, location, concerns)
+2. For each, note which platform they use most
+3. Rate 1-5: Your comfort level with each platform
+4. Choose 2-3 platforms to focus on (based on audience + your capacity)
+
+Deliverable: Simple table showing Platform | Audience | Content Type | Posting Frequency</pre>
+            </div>
+          </article>
+
+          <article class="module-card">
+            <div class="module-card__header">
+              <div>
+                <h3>Module B — Professional Writing & Messaging</h3>
+                <p class="module-meta">Duration: 60–75 minutes</p>
+              </div>
+            </div>
+            <div class="module-section">
+              <h4>Learning Objectives</h4>
+              <ul class="module-list">
+                <li>Write clear, professional press statements</li>
+                <li>Craft engaging social media captions</li>
+                <li>Adapt tone for different platforms and situations</li>
+              </ul>
+            </div>
+            <div class="module-section">
+              <h4>Assignment: 3-Message Framework</h4>
+              <div class="code">
+                Write three versions of the same message:
+                • Official press statement (200 words)
+                • Instagram caption (100 words)
+                • Tweet/X post (280 characters)
+
+                Topic provided by trainer. Due before next session for feedback.
+              </div>
+              <button class="btn-copy" onclick="copyToClipboard('three-message')">📋 Copy Assignment</button>
+              <pre id="three-message" class="sr-only">Write 3 versions of the same message:
+1. Official press statement (200 words)
+2. Instagram caption (100 words)
+3. Tweet/X post (280 characters)
+
+Topic: [Trainer provides local issue]
+
+Due: Before next session for feedback</pre>
+            </div>
+          </article>
+
+          <article class="module-card">
+            <div class="module-card__header">
+              <div>
+                <h3>Module C — Mobile Video Production Masterclass</h3>
+                <p class="module-meta">Duration: 90–120 minutes</p>
+              </div>
+            </div>
+            <div class="module-section">
+              <h4>Learning Objectives</h4>
+              <ul class="module-list">
+                <li>Shoot professional-looking videos using only a phone</li>
+                <li>Hook viewers within the first 3 seconds</li>
+                <li>Edit quickly using mobile apps</li>
+              </ul>
+            </div>
+            <div class="module-section">
+              <h4>Equipment Checklist</h4>
+              <div class="code">
+                Essential (RM 0-100):
+                ✓ Smartphone (fully charged)
+                ✓ Lens cleaning cloth
+                ✓ Earphones for monitoring
+                ✓ Free apps: CapCut, Lightroom Mobile
+
+                Recommended (RM 100-300):
+                ✓ Phone tripod (RM 30-80)
+                ✓ Clip-on lavalier mic (RM 50-150)
+                ✓ Portable phone/ring light (RM 50-150)
+
+                Optional (RM 300+):
+                ✓ Gimbal stabilizer (RM 300-800)
+                ✓ Wireless lav mic system (RM 300+)
+                ✓ Professional editing app (LumaFusion RM 100)
+              </div>
+              <button class="btn-copy" onclick="copyToClipboard('equipment-list')">📋 Copy Checklist</button>
+              <pre id="equipment-list" class="sr-only">Essential (RM 0-100):
+✓ Your smartphone (fully charged)
+✓ Cleaning cloth for lens
+✓ Earphones (for audio monitoring)
+✓ Free apps: CapCut, Lightroom Mobile
+
+Recommended (RM 100-300):
+✓ Small phone tripod (RM 30-80)
+✓ Clip-on lavalier mic (RM 50-150)
+✓ Portable phone light/ring light (RM 50-150)
+
+Optional (RM 300+):
+✓ Gimbal stabilizer (RM 300-800)
+✓ Wireless lav mic system (RM 300+)
+✓ Professional editing app (LumaFusion RM 100)</pre>
+            </div>
+          </article>
+
+          <article class="module-card">
+            <div class="module-card__header">
+              <div>
+                <h3>Module D — Feed Strategy & Content Planning</h3>
+                <p class="module-meta">Duration: 45–60 minutes</p>
+              </div>
+            </div>
+            <div class="module-section">
+              <h4>Focus Areas</h4>
+              <ul class="module-list">
+                <li>Maintain visual consistency across platforms</li>
+                <li>Plan and schedule content calendars</li>
+                <li>Develop and reinforce brand identity</li>
+              </ul>
+            </div>
+            <div class="module-section">
+              <h4>Workshop Breakdown</h4>
+              <ul class="module-list">
+                <li><strong>Visual Branding (15 min):</strong> Colors, fonts, Canva templates, before/after feed
+                  examples</li>
+                <li><strong>Content Calendar Lab (20 min):</strong> 7-day & 30-day templates, batching tips, evergreen
+                  vs timely balance</li>
+                <li><strong>IG Feed Mapping (15 min):</strong> Preview app demo, grid patterns, plan next 9 posts</li>
+                <li><strong>Scheduling & Automation (10 min):</strong> Later, Buffer, Meta Suite; best post times; stay
+                  authentic</li>
+              </ul>
+            </div>
+            <div class="module-section">
+              <h4>Deliverable</h4>
+              <div class="code">
+                Create: "2-Week Content Plan"
+
+                For each day, list platform, content type, topic, posting time, hashtags.
+                Use provided Google Sheets template or notebook.
+              </div>
+            </div>
+          </article>
+
+          <article class="module-card">
+            <div class="module-card__header">
+              <div>
+                <h3>Module E — Crisis Response & Media Relations</h3>
+                <p class="module-meta">Duration: 60–75 minutes</p>
+              </div>
+            </div>
+            <div class="module-section">
+              <h4>Learning Objectives</h4>
+              <ul class="module-list">
+                <li>Respond quickly and professionally to negative press</li>
+                <li>Build strong journalist relationships</li>
+                <li>Manage social media crises with confidence</li>
+              </ul>
+            </div>
+            <div class="module-section">
+              <h4>Session Highlights</h4>
+              <ul class="module-list">
+                <li>Crisis communication framework and 24-hour response timeline</li>
+                <li>Media relations basics: lists, pitches, interviews, embargo etiquette</li>
+                <li>Live crisis simulation with role-play and peer feedback</li>
+                <li>Media kit walkthrough and Q&A scenario workshop</li>
+              </ul>
+            </div>
+            <div class="module-section">
+              <h4>Crisis Response Checklist</h4>
+              <div class="code">
+                Step 1: Acknowledge within 1 hour (no over-sharing)
+                Step 2: Gather facts (team huddle, evidence review)
+                Step 3: Draft response (use provided templates)
+                Step 4: Secure senior approval
+                Step 5: Publish across platforms + send to media list
+                Step 6: Monitor reactions and capture screenshots
+                Step 7: Follow up within 24–72 hours
+                Step 8: Debrief and document lessons learned
+              </div>
+            </div>
+          </article>
+
+          <article class="module-card">
+            <div class="module-card__header">
+              <div>
+                <h3>Bonus Module — Analytics & Continuous Improvement</h3>
+                <p class="module-meta">Duration: 30 minutes</p>
+              </div>
+            </div>
+            <div class="module-section">
+              <h4>Learning Objectives</h4>
+              <ul class="module-list">
+                <li>Interpret platform analytics confidently</li>
+                <li>Use data to guide content decisions</li>
+              </ul>
+            </div>
+            <div class="module-section">
+              <h4>Key Metrics</h4>
+              <ul class="module-list">
+                <li>Reach vs impressions</li>
+                <li>Engagement rate formula</li>
+                <li>Follower growth tracking</li>
+                <li>Top-performing content insights</li>
+                <li>Audience demographics vs target voters</li>
+              </ul>
+            </div>
+            <div class="module-section">
+              <h4>Hands-on Exercise: Performance Audit</h4>
+              <div class="code">
+                1. Pull last 30 days of analytics
+                2. Identify top and bottom 3 posts
+                3. Document posting times, formats, hooks
+                4. Draft action plan to replicate successes
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="card" id="ai">
+        <h2 class="card-title" style="margin-bottom:0.5rem">🤖 AI-Powered Mobile Workflows</h2>
+        <p class="card-subtitle">Master AI tools to speed up every step — from research to posting. Prompts are
+          optimised for phone use.</p>
+
+        <div class="module-grid" style="margin-top:1.5rem">
+          <article class="module-card">
+            <div class="module-card__header">
+              <h3>🔍 Research & Verification with AI</h3>
+              <span class="module-meta">Time: 5–10 minutes</span>
+            </div>
+            <div class="module-section">
+              <h4>Phone Workflow</h4>
+              <ol class="module-list">
+                <li>Ask AI: "Is this claim about [TOPIC] true? Provide sources."</li>
+                <li>Open two reputable sources (official/government, established media).</li>
+                <li>Reverse-image check with Google Lens/Images.</li>
+                <li>Verify publication dates and original authors.</li>
+                <li>Save evidence: screenshots + links in Google Drive/Notes.</li>
+              </ol>
+            </div>
+            <div class="module-section module-actions">
+              <div class="code" id="prompt1">"Summarise the key facts about [TOPIC]. Provide 3 credible sources and 2
+                lines we can use as an opening statement for social media."</div>
+              <button class="btn-copy" onclick="copyToClipboard('prompt1')">📋 Copy Prompt</button>
+
+              <div class="code" id="prompt2">"Fact-check this claim: [PASTE CLAIM]. Tell me if it's true, false, or
+                misleading. Provide 2 credible sources."</div>
+              <button class="btn-copy" onclick="copyToClipboard('prompt2')">📋 Copy Prompt</button>
+
+              <div class="code" id="prompt3">"Create a brief summary (3 bullet points) about [ISSUE] suitable for
+                Malaysian voters. Keep it neutral and factual."</div>
+              <button class="btn-copy" onclick="copyToClipboard('prompt3')">📋 Copy Prompt</button>
+
+              <div class="code" id="prompt4">"What are the main arguments for and against [POLICY]? Give me 2 points
+                each side, with data if available."</div>
+              <button class="btn-copy" onclick="copyToClipboard('prompt4')">📋 Copy Prompt</button>
+            </div>
+          </article>
+
+          <article class="module-card">
+            <div class="module-card__header">
+              <h3>✍️ AI-Assisted Script & Caption Writing</h3>
+            </div>
+            <div class="module-section">
+              <p class="card-subtitle">Generate polished outputs in seconds.</p>
+            </div>
+            <div class="module-section module-actions">
+              <div class="code" id="captionPrompt">"Write an Instagram caption (max 150 words) about [TOPIC] for a
+                political candidate. Tone: [professional/friendly/urgent]. Include: 1 hook line, 3 key points, 1
+                call-to-action, 5 relevant hashtags for Malaysia."</div>
+              <button class="btn-copy" onclick="copyToClipboard('captionPrompt')">📋 Copy Prompt</button>
+
+              <div class="code" id="scriptPrompt">"Write a 30-second video script about [TOPIC] with:
+                - Hook (0-5s): attention-grabbing question or statement
+                - Body (5-25s): 3 short facts or points
+                - CTA (25-30s): call to action
+                Format for mobile teleprompter. Use simple Bahasa Malaysia or English."</div>
+              <button class="btn-copy" onclick="copyToClipboard('scriptPrompt')">📋 Copy Prompt</button>
+
+              <div class="code" id="rewritePrompt">"Rewrite this statement in professional, diplomatic language suitable
+                for a press release: [PASTE YOUR DRAFT]. Keep it under 100 words."</div>
+              <button class="btn-copy" onclick="copyToClipboard('rewritePrompt')">📋 Copy Prompt</button>
+
+              <div class="code" id="bilingualPrompt">"Write a social media post about [TOPIC] in both Bahasa Malaysia
+                and English. Format: BM version first, then EN version. Keep each under 100 words."</div>
+              <button class="btn-copy" onclick="copyToClipboard('bilingualPrompt')">📋 Copy Prompt</button>
+            </div>
+          </article>
+
+          <article class="module-card">
+            <div class="module-card__header">
+              <h3>🎯 Hook & Engagement Optimiser</h3>
+            </div>
+            <div class="module-section">
+              <p class="card-subtitle">Keep audiences watching and responding.</p>
+            </div>
+            <div class="module-section module-actions">
+              <div class="code" id="hookPrompt">"Give me 5 different hook options (first line) for a video about
+                [TOPIC]. Use these formulas:
+                1. Question
+                2. Shocking statistic
+                3. Personal story opening
+                4. Problem-solution tease
+                5. Contrarian statement
+                Keep each under 10 words."</div>
+              <button class="btn-copy" onclick="copyToClipboard('hookPrompt')">📋 Copy Prompt</button>
+
+              <div class="code" id="engagePrompt">"Improve this caption for higher engagement: [PASTE CAPTION]. Add: 1
+                emoji, 1 question to audience, 1 specific CTA. Keep the same message but make it more engaging."</div>
+              <button class="btn-copy" onclick="copyToClipboard('engagePrompt')">📋 Copy Prompt</button>
+
+              <div class="code" id="trendPrompt">"How can I connect [MY TOPIC] to [TRENDING TOPIC] in a social media
+                post? Give me 2 creative angles and sample captions."</div>
+              <button class="btn-copy" onclick="copyToClipboard('trendPrompt')">📋 Copy Prompt</button>
+            </div>
+          </article>
+
+          <article class="module-card">
+            <div class="module-card__header">
+              <h3>📄 Drafting Professional Statements</h3>
+            </div>
+            <div class="module-section">
+              <p class="card-subtitle">Templates ready to paste into Notes or Google Docs.</p>
+            </div>
+            <div class="module-section module-actions">
+              <div class="code" id="pressTemplate">[DATE]
+                For immediate release
+
+                [Headline — one short sentence]
+
+                [City] — [Candidate Name] said: "[One-sentence summary of position]."
+
+                Details: (2–3 short paragraphs with facts and next actions)
+
+                "[Quote from candidate — personal, direct, quotable]"
+
+                [Background paragraph if needed]
+
+                Contact: [Name] — [Phone/Email]
+
+                ###</div>
+              <button class="btn-copy" onclick="copyToClipboard('pressTemplate')">📋 Copy Template</button>
+
+              <div class="code" id="pressTemplateBM">[TARIKH]
+                Untuk Siaran Segera
+
+                [Tajuk — satu ayat ringkas]
+
+                [Bandar] — [Nama Calon] berkata: "[Ringkasan posisi dalam satu ayat]."
+
+                Butiran: (2–3 perenggan pendek dengan fakta dan tindakan seterusnya)
+
+                "[Petikan daripada calon — peribadi, langsung, boleh dipetik]"
+
+                [Perenggan latar belakang jika perlu]
+
+                Hubungi: [Nama] — [Telefon/Emel]
+
+                ###</div>
+              <button class="btn-copy" onclick="copyToClipboard('pressTemplateBM')">📋 Copy Template</button>
+
+              <div class="code" id="crisisTemplate">[Candidate Name] — Statement on [Issue]
+                [Date & Time]
+
+                "We are aware of [issue]. Here are the facts:
+
+                1. [Fact one]
+                2. [Fact two]
+                3. [Fact three]
+
+                We are taking the following actions: [Action]
+
+                We will provide updates as information becomes available.
+
+                For inquiries: [Contact]"</div>
+              <button class="btn-copy" onclick="copyToClipboard('crisisTemplate')">📋 Copy Template</button>
+
+              <div class="code" id="statementAI">"Write a professional press statement about [TOPIC]. Include:
+                - One-sentence headline
+                - Opening with candidate name and main position
+                - 3 supporting facts or arguments
+                - One memorable quote
+                - Call to action or next steps
+                Tone: [professional/firm/compassionate]. Max 200 words."</div>
+              <button class="btn-copy" onclick="copyToClipboard('statementAI')">📋 Copy Prompt</button>
+            </div>
+          </article>
+
+          <article class="module-card">
+            <div class="module-card__header">
+              <h3>🎥 Video Script & Hook Templates</h3>
+            </div>
+            <div class="module-section">
+              <p class="card-subtitle">Optimised for vertical, mobile-first recording.</p>
+            </div>
+            <div class="module-section module-actions">
+              <div class="code" id="videoScript">Hook (0–5s): "This is important because..." / "Did you know that..." /
+                "Here's what they're not telling you..."
+
+                Body (5–35s):
+                • Point 1: [One clear fact]
+                • Point 2: [Second fact]
+                • Point 3: [Third fact]
+
+                CTA (35–45s): "Follow for updates / Visit [link] / DM your questions / Share if you agree"
+
+                Visual notes: Keep text on screen, add captions, maintain eye contact.</div>
+              <button class="btn-copy" onclick="copyToClipboard('videoScript')">📋 Copy Template</button>
+
+              <div class="code" id="problemSolution">Hook (0-7s): "Ramai yang hadapi masalah [PROBLEM]..." / "Many face
+                [PROBLEM]..."
+
+                Problem setup (7-20s): State issue, empathy, one example/statistic.
+                Solution (20-50s): "Here's what we're doing..." — share 2-3 actions.
+                CTA (50-60s): "Join us / Support this / Share your story".
+                Tone: Empathetic → Confident → Action-oriented.</div>
+              <button class="btn-copy" onclick="copyToClipboard('problemSolution')">📋 Copy Template</button>
+
+              <div class="code" id="statHook">Hook (0-5s): "[STAT]% of [GROUP] face [ISSUE]".
+                Context (5-20s): Why it matters, who’s affected.
+                Position (20-35s): "That's why we're proposing..." / "Here’s our plan...".
+                CTA (35-45s): "Learn more / Comment below".
+                Visual cue: show statistic or chart.</div>
+              <button class="btn-copy" onclick="copyToClipboard('statHook')">📋 Copy Template</button>
+
+              <div class="code" id="btsScript">Hook (0-5s): "Today I met [PERSON/VISITED PLACE]..."
+                Story (5-60s): What you saw, why it moved you, what it taught you.
+                Mission link (60-80s): "This is why I'm fighting for [CAUSE]..."
+                CTA (80-90s): "Join our movement / Share your story".
+                Tone: Personal, authentic, vulnerable.</div>
+              <button class="btn-copy" onclick="copyToClipboard('btsScript')">📋 Copy Template</button>
+
+              <div class="code" id="rebuttalScript">Hook (0-5s): "I've seen the reports about [TOPIC]. Here's the
+                truth..."
+                Acknowledge (5-15s): "Yes, [concern]..."
+                Correct (15-45s): "But here are the facts: • Fact 1 • Fact 2 • Fact 3"
+                Position (45-60s): "We stand for [position]. Here's our record: [evidence]".
+                Tone: Calm, factual, confident.</div>
+              <button class="btn-copy" onclick="copyToClipboard('rebuttalScript')">📋 Copy Template</button>
+
+              <div class="code" id="videoAI">"Create a [30/60/90]-second video script for [PLATFORM] about [TOPIC].
+                Target audience: [Malaysian voters/youth/parents/etc]
+                Tone: [inspirational/factual/urgent/friendly]
+                Include: Strong hook, 3 main points, clear call-to-action
+                Format for mobile teleprompter reading."</div>
+              <button class="btn-copy" onclick="copyToClipboard('videoAI')">📋 Copy Prompt</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="card" id="hooks">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">🎣 Hook & Caption Mastery</h2>
+            <p class="card-subtitle">Advanced techniques to make every post compelling and platform-ready.</p>
+          </div>
+        </div>
+
+        <div class="module-grid">
+          <article class="module-card">
+            <div class="module-card__header">
+              <h3>Hook Formulas That Convert</h3>
+            </div>
+            <div class="module-section">
+              <ul class="module-list">
+                <li><strong>Problem → Agitate → Solution:</strong> "Many youth can't afford homes. Prices rise 10%
+                  yearly. Here's our plan..."</li>
+                <li><strong>Statistic → Reaction → Action:</strong> "45% of families struggle with living costs. That's
+                  nearly half our community. Time to act."</li>
+                <li><strong>Question Hook:</strong> "Why are our electricity bills increasing?"</li>
+                <li><strong>Contrarian Statement:</strong> "Everyone says we need more highways. I disagree. Here's
+                  why..."</li>
+                <li><strong>Personal Story:</strong> "Last week, I met a single mother who works two jobs..."</li>
+                <li><strong>Challenge/Dare:</strong> "Tell me I'm wrong: [controversial but defensible position]."</li>
+                <li><strong>Pattern Interrupt:</strong> "Stop scrolling. This affects your wallet directly."</li>
+                <li><strong>Timeline Hook:</strong> "In the next 30 days, this will change everything..."</li>
+                <li><strong>If-Then Hook:</strong> "If you pay taxes, you need to know this..."</li>
+              </ul>
+            </div>
+            <div class="module-section module-actions">
+              <div class="code" id="hookTester">"Rate these 3 hook options for a video about [TOPIC] on a scale of 1-10
+                for:
+                1. Attention-grabbing power
+                2. Relevance to Malaysian voters
+                3. Authenticity
+                Hooks:
+                1. [Hook option 1]
+                2. [Hook option 2]
+                3. [Hook option 3]
+                Then suggest improvements for the best one."</div>
+              <button class="btn-copy" onclick="copyToClipboard('hookTester')">📋 Copy Prompt</button>
+            </div>
+          </article>
+
+          <article class="module-card">
+            <div class="module-card__header">
+              <h3>Caption Templates by Platform</h3>
+            </div>
+            <div class="module-section">
+              <h4>Instagram</h4>
+              <div class="code" id="igExplainer">🔍 [Hook question or statement]
+
+                Here's what you need to know:
+                ✅ [Point 1]
+                ✅ [Point 2]
+                ✅ [Point 3]
+
+                💬 What's your take? Drop a comment.
+
+                [Call-to-action: Link in bio / Swipe for more / Save this post]
+
+                #[BrandedHashtag] #[LocalTag] #[IssueTag] #[Trending] #Malaysia</div>
+              <button class="btn-copy" onclick="copyToClipboard('igExplainer')">📋 Copy Template</button>
+
+              <div class="code" id="igStory">Today [personal moment/meeting].
+
+                [2-3 sentences describing what happened]
+
+                This reminded me why [connection to your mission].
+
+                [Your commitment/promise in one sentence]
+
+                Tag someone who needs to see this 👇
+
+                #[Hashtags]</div>
+              <button class="btn-copy" onclick="copyToClipboard('igStory')">📋 Copy Template</button>
+
+              <div class="code" id="igAnnounce">📢 [HEADLINE IN CAPS]
+
+                [One-sentence summary]
+
+                📍 [Key detail: date/time/location/action]
+
+                [Why this matters - one sentence]
+
+                🔗 [Where to get more info]
+
+                Share this story ↗️
+
+                #[Hashtags]</div>
+              <button class="btn-copy" onclick="copyToClipboard('igAnnounce')">📋 Copy Template</button>
+
+              <div class="code" id="igCarousel">[Hook: Save this for later →]
+
+                Swipe to learn about [TOPIC]:
+
+                → Slide 1: The problem
+                → Slide 2-4: Key facts/stats
+                → Slide 5: Our solution
+                → Slide 6: How to get involved
+
+                Which slide surprised you? Comment the number!
+
+                #[Hashtags]</div>
+              <button class="btn-copy" onclick="copyToClipboard('igCarousel')">📋 Copy Template</button>
+            </div>
+
+            <div class="module-section">
+              <h4>TikTok & Reels</h4>
+              <div class="code" id="ttFact">POV: You just found out [surprising fact] 😱
+
+                [One-line context]
+
+                Follow for more truth bombs 💣
+
+                #[Trend] #[Issue] #Malaysia #FYP</div>
+              <button class="btn-copy" onclick="copyToClipboard('ttFact')">📋 Copy Template</button>
+
+              <div class="code" id="ttTrend">[Trending audio/format] but make it about [your issue]
+
+                [Funny/clever connection]
+
+                Part 2? Drop a 🔥 below
+
+                #[TrendingSound] #[YourTopic] #Malaysia</div>
+              <button class="btn-copy" onclick="copyToClipboard('ttTrend')">📋 Copy Template</button>
+            </div>
+
+            <div class="module-section">
+              <h4>Facebook & X (Twitter)</h4>
+              <div class="code" id="fbCommunity">[Personal greeting - Good morning/evening everyone]
+
+                [2-3 paragraph story or update with details]
+
+                [What this means for the community]
+
+                [Question to audience or call-to-action]
+
+                [LINK if needed]
+
+                Thank you for your continued support.
+
+                [Name]</div>
+              <button class="btn-copy" onclick="copyToClipboard('fbCommunity')">📋 Copy Template</button>
+
+              <div class="code" id="xThread">🧵 Thread: Everything you need to know about [TOPIC]
+
+                [Hook statement]
+
+                Let's break it down 👇
+
+                1/ [First point]</div>
+              <button class="btn-copy" onclick="copyToClipboard('xThread')">📋 Copy Template</button>
+
+              <div class="code" id="xQuick">[Hot take or news reaction in one sentence]
+
+                Here's why this matters: [2-3 sentences]
+
+                [Question or CTA]</div>
+              <button class="btn-copy" onclick="copyToClipboard('xQuick')">📋 Copy Template</button>
+            </div>
+
+            <div class="module-section module-actions">
+              <div class="code" id="captionGen">"Write a [Instagram/TikTok/Facebook/Twitter] caption about [TOPIC] for
+                [TARGET AUDIENCE].
+                Style: [professional/casual/inspiring/urgent]
+                Length: [short/medium/long]
+                Include: [emojis/hashtags/question/CTA]
+                Language: [Bahasa Malaysia/English/Both]"</div>
+              <button class="btn-copy" onclick="copyToClipboard('captionGen')">📋 Copy Prompt</button>
+            </div>
+          </article>
+
+          <article class="module-card">
+            <div class="module-card__header">
+              <h3>Hashtag Strategy & Research</h3>
+            </div>
+            <div class="module-section">
+              <p class="card-subtitle">Mix different hashtag types to balance reach and relevance.</p>
+              <ul class="module-list">
+                <li><strong>The Mix Formula:</strong> 1 branded + 2-3 niche + 2-3 broad + 1-2 trending.</li>
+                <li><strong>Branded:</strong> #[YourName][YourArea] (e.g., #TeamKualaLumpur).</li>
+                <li><strong>Niche:</strong> Issue-specific tags (e.g., #AffordableHousingMY).</li>
+                <li><strong>Broad:</strong> General community or political tags (#Malaysia #Politik).</li>
+                <li><strong>Location:</strong> Always include city/state for local reach.</li>
+                <li><strong>Trending:</strong> Check daily trends—only use when relevant.</li>
+              </ul>
+            </div>
+            <div class="module-section">
+              <h4>Research Workflow (Phone)</h4>
+              <div class="code">1. Search the hashtag in Instagram/TikTok.
+                2. Check "Posts" count (aim for the 10K-500K sweet spot).
+                3. Review recent posts — are they on-topic?
+                4. Save top 30 hashtags in a notes app by category.
+                5. Rotate sets — avoid using the same 30 every time.</div>
+            </div>
+            <div class="module-section module-actions">
+              <div class="code" id="hashtagGen">"Generate 20 relevant hashtags for a post about [TOPIC] targeting
+                [Malaysian audience/specific demographic]. Include:
+                - 3 branded hashtags for [Candidate/Party Name]
+                - 5 niche hashtags
+                - 5 broad hashtags
+                - 5 location-based hashtags
+                - 2 trending hashtags (if relevant)
+                Prioritize hashtags with 10K-500K posts."</div>
+              <button class="btn-copy" onclick="copyToClipboard('hashtagGen')">📋 Copy Prompt</button>
+            </div>
+          </article>
+
+          <article class="module-card">
+            <div class="module-card__header">
+              <h3>Writing for Different Tones</h3>
+            </div>
+            <div class="module-section">
+              <ul class="module-list">
+                <li><strong>Professional/Official:</strong> No emojis, formal language, third-person is fine, emphasise
+                  facts.</li>
+                <li><strong>Inspiring/Hopeful:</strong> Future-focused, "we" language, emotional yet optimistic.</li>
+                <li><strong>Urgent/Action:</strong> Short sentences, active verbs, direct CTA, highlight timing.</li>
+                <li><strong>Empathetic/Supportive:</strong> Validate feelings, share personal experiences, offer
+                  reassurance.</li>
+                <li><strong>Educational:</strong> Clear structure, numbered points, "did you know" questions.</li>
+                <li><strong>Conversational/Friendly:</strong> Ask questions, use approachable language, emojis welcome.
+                </li>
+              </ul>
+            </div>
+            <div class="module-section module-actions">
+              <div class="code" id="toneAdjust">"Rewrite this caption in a
+                [professional/inspiring/urgent/empathetic/educational/friendly] tone:
+
+                [PASTE YOUR CAPTION]
+
+                Keep the same core message but adjust language, structure, and style to match the tone. Max [word count]
+                words."</div>
+              <button class="btn-copy" onclick="copyToClipboard('toneAdjust')">📋 Copy Prompt</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 style="font-size:16px">📱 IG Feed Mapping & Visual Brand Strategy</h2>
+        <p class="muted small">Create a cohesive, professional Instagram presence that attracts followers</p>
+
+        <details open>
+          <summary>Visual Strategy Fundamentals</summary>
+          <div class="template">
+            <ol class="list small">
+              <li><strong>Choose Your Color Palette:</strong> Pick 3 main colors that represent your brand
+                <ul>
+                  <li>Example 1: Navy blue (trust) + White (clean) + Gold (excellence)</li>
+                  <li>Example 2: Green (growth) + Cream (warm) + Black (bold)</li>
+                  <li>Use <em>Coolors.co</em> or <em>Canva</em> color palette generator on phone</li>
+                </ul>
+              </li>
+
+              <li><strong>Select One Filter/Preset:</strong> Apply consistently to all photos
+                <ul>
+                  <li>Lightroom Mobile: Create custom preset, save, apply to all</li>
+                  <li>Instagram: Use same filter each time (Valencia, Juno, Ludwig)</li>
+                  <li>Maintain same brightness & saturation levels</li>
+                </ul>
+              </li>
+
+              <li><strong>Plan Content Mix (The Rule of Thirds):</strong>
+                <ul>
+                  <li>1/3 Personal/Behind-scenes (build connection)</li>
+                  <li>1/3 Educational/Issue-based (provide value)</li>
+                  <li>1/3 Call-to-action/Events (drive engagement)</li>
+                </ul>
+              </li>
+
+              <li><strong>Alternate Visual Types:</strong> Don't post 3 videos or 3 graphics in a row
+                <ul>
+                  <li>Pattern example: Photo → Video → Carousel → Quote → Photo → Video...</li>
+                  <li>Use grid planners: <em>Preview app, Planoly, Later, Unum</em></li>
+                </ul>
+              </li>
+
+              <li><strong>Maintain Consistent Crop & Borders:</strong>
+                <ul>
+                  <li>Choose: Square (1:1), Portrait (4:5), or mix intentionally</li>
+                  <li>If using borders, keep same width (use Unfold or Canva)</li>
+                  <li>Face direction: Alternate left/right for visual balance</li>
+                </ul>
+              </li>
+
+              <li><strong>Text on Images:</strong>
+                <ul>
+                  <li>Same font family across all posts (max 2 fonts)</li>
+                  <li>Text readable on mobile: minimum 60pt size</li>
+                  <li>Consistent placement: always top-third or bottom-third</li>
+                </ul>
+              </li>
+            </ol>
+          </div>
+        </details>
+
+        <details>
+          <summary>9-Grid Planning (How To)</summary>
+          <div class="template">
+            <p class="small muted">Your feed is seen as 3x3 grids. Plan accordingly:</p>
+
+            <div class="code">
+              <strong>Grid Pattern Examples:</strong>
+              <pre>Checkerboard Pattern:
+Photo | Graphic | Photo
+Graphic | Photo | Graphic
+Photo | Graphic | Photo
+
+Row Theme Pattern:
+Personal | Personal | Personal
+Issue | Issue | Issue
+Event | Event | Event
+
+Diagonal Pattern:
+Photo | Graphic | Video
+Graphic | Video | Photo
+Video | Photo | Graphic
+
+Column Pattern:
+Personal | Issue | Event
+Personal | Issue | Event
+Personal | Issue | Event</pre>
+            </div>
+
+            <div style="margin-top:12px">
+              <strong>Step-by-Step Grid Planning on Phone:</strong>
+              <ol class="list small">
+                <li>Download <em>Preview</em> or <em>Planoly</em> app</li>
+                <li>Import your next 9-15 posts (photos/videos)</li>
+                <li>Drag to rearrange until visually balanced</li>
+                <li>Check: Do colors alternate? Any 3 darks in a row? Too many faces together?</li>
+                <li>Apply your preset/filter to all</li>
+                <li>Export and schedule or save post order</li>
+              </ol>
+            </div>
+
+            <div class="code" style="margin-top:10px">
+              <strong>AI Grid Planning Assistant:</strong>
+              <pre id="gridPlan">"I have these 9 posts ready for Instagram:
+1. [Type: photo/video/graphic] - [Topic]
+2. [Type] - [Topic]
+... (list all 9)
+
+Suggest the best order to arrange them in a 3x3 grid for:
+- Visual variety
+- Color balance
+- Content mix (personal/educational/CTA)
+- Engagement flow
+
+Explain why you chose this arrangement."</pre>
+              <button class="btn" onclick="copyText('gridPlan')">Copy</button>
+            </div>
+          </div>
+        </details>
+
+        <details>
+          <summary>Content Types & When to Use Each</summary>
+          <div class="template">
+            <div class="small">
+              <ul class="list">
+                <li><strong>Single Photo Post:</strong> Personal moments, events, portraits — when emotion/moment is key
+                </li>
+                <li><strong>Carousel (2-10 slides):</strong> Educational content, before/after, event highlights,
+                  infographics</li>
+                <li><strong>Video/Reel:</strong> Statements, explanations, behind-scenes, viral potential content</li>
+                <li><strong>Quote Graphic:</strong> Key message reinforcement, shareable wisdom, policy positions</li>
+                <li><strong>Infographic:</strong> Statistics, data, comparisons, "Did you know" facts</li>
+                <li><strong>Announcement Graphic:</strong> Events, press releases, important dates</li>
+              </ul>
+
+              <div class="code" style="margin-top:10px">
+                <strong>Weekly Content Calendar Template:</strong>
+                <pre>Monday: [Motivational quote or week preview]
+Tuesday: [Educational carousel - explain an issue]
+Wednesday: [Behind-the-scenes photo/video]
+Thursday: [Community spotlight or testimonial]
+Friday: [Event announcement or weekend plan]
+Saturday: [Personal story or photo]
+Sunday: [Reflection or Q&A prompt]
+
+Adjust based on YOUR audience activity times (check Insights).</pre>
+              </div>
+            </div>
+          </div>
+        </details>
+
+      </section>
+
+      <section class="card" id="production">
+        <h2 style="font-size:16px">📷 Technical Photo & Video Guidelines (Complete Mobile Guide)</h2>
+
+        <details open>
+          <summary>📸 Phone Photography Masterclass</summary>
+          <div class="template">
+            <div class="small">
+              <strong>Camera Settings (iPhone & Android):</strong>
+              <ul class="list">
+                <li><strong>Resolution:</strong> Use highest available (12MP+). Enable "High Efficiency" (iPhone) or
+                  "HEIF" format to save space</li>
+                <li><strong>HDR:</strong> Turn ON for outdoor shots, OFF for controlled indoor lighting</li>
+                <li><strong>Grid:</strong> Always enable (Settings → Camera → Grid) for rule of thirds</li>
+                <li><strong>Portrait Mode:</strong> Great for people shots, but check edge detection before posting</li>
+                <li><strong>Night Mode:</strong> Let it activate automatically in low light — stay still 2-3 seconds
+                </li>
+              </ul>
+
+              <strong style="display:block;margin-top:12px">Composition Rules:</strong>
+              <ul class="list">
+                <li><strong>Rule of Thirds:</strong> Place subject on grid intersections, not dead center (unless
+                  intentional)</li>
+                <li><strong>Headroom:</strong> Leave space above head (1/4 of frame), don't crop at neck or joints</li>
+                <li><strong>Leading Lines:</strong> Use roads, fences, buildings to guide eye to subject</li>
+                <li><strong>Symmetry:</strong> Powerful for formal shots — center perfectly</li>
+                <li><strong>Negative Space:</strong> Empty space around subject = cleaner, more professional</li>
+                <li><strong>Eye Level:</strong> For portraits, camera at subject's eye level (squat if needed)</li>
+              </ul>
+
+              <strong style="display:block;margin-top:12px">Lighting Essentials:</strong>
+              <ul class="list">
+                <li><strong>Golden Hour:</strong> Best natural light = 1 hour after sunrise, 1 hour before sunset</li>
+                <li><strong>Face the Light:</strong> Subject should face the light source, not have it behind them</li>
+                <li><strong>Avoid Harsh Shadows:</strong> Midday sun = harsh. Shoot in shade or wait for softer light
+                </li>
+                <li><strong>Window Light:</strong> Best indoor light. Subject 45° from window, diffuse with sheer
+                  curtain</li>
+                <li><strong>Avoid Mixed Color Temps:</strong> Don't mix daylight + yellow indoor light. Pick one.</li>
+                <li><strong>Ring Light (Optional):</strong> RM50-150 ring light = game changer for indoor videos/photos
+                </li>
+              </ul>
+
+              <strong style="display:block;margin-top:12px">Quick Photo Editing Workflow (Lightroom Mobile):</strong>
+              <ol class="list">
+                <li>Import photo → Crop & straighten first</li>
+                <li>Exposure: Adjust until bright but not blown out</li>
+                <li>Contrast: Slight increase (+ 10 to +20)</li>
+                <li>Highlights: Lower if sky is too bright (-20 to -40)</li>
+                <li>Shadows: Lift to see detail (+15 to +30)</li>
+                <li>Vibrance: Slight boost (+10 to +20) — more natural than Saturation</li>
+                <li>Sharpness: +20 to +40 for social media</li>
+                <li>Save as Preset → Apply to future photos for consistency</li>
+              </ol>
+
+              <div class="code" style="margin-top:10px">
+                <strong>AI Photo Editing Assistant:</strong>
+                <pre
+                  id="photoEdit">"What edits should I make to this photo for Instagram? It's a [portrait/landscape/event] photo taken [indoors/outdoors] in [morning/afternoon/evening] light. I want it to look [professional/warm/bright/dramatic]. List 5 specific editing adjustments (exposure, contrast, etc.) with values."</pre>
+                <button class="btn" onclick="copyText('photoEdit')">Copy</button>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details>
+          <summary>🎥 Phone Video Production Guide</summary>
+          <div class="template">
+            <div class="small">
+              <strong>Video Settings (Critical):</strong>
+              <ul class="list">
+                <li><strong>Resolution:</strong> 1080p (Full HD) minimum. 4K if you have storage space (better for
+                  cropping/zooming in edit)</li>
+                <li><strong>Frame Rate:</strong>
+                  <ul>
+                    <li>30fps = standard for social media, natural look</li>
+                    <li>60fps = smooth motion, good for action, can slow-mo to 50% in edit</li>
+                    <li>24fps = cinematic look (advanced users only)</li>
+                  </ul>
+                </li>
+                <li><strong>Bitrate:</strong> Use "High Quality" or "Best" setting in camera app</li>
+                <li><strong>Format:</strong> H.264 (most compatible) or HEVC/H.265 (smaller file size)</li>
+              </ul>
+
+              <strong style="display:block;margin-top:12px">Orientation Guide:</strong>
+              <ul class="list">
+                <li><strong>Vertical (9:16):</strong> Instagram Reels, TikTok, YouTube Shorts, Stories — USE THIS MOST
+                </li>
+                <li><strong>Square (1:1):</strong> Instagram feed posts (older style), Facebook</li>
+                <li><strong>Horizontal (16:9):</strong> YouTube main videos, Facebook video tab, professional/interview
+                  content</li>
+                <li><strong>Pro Tip:</strong> When in doubt, shoot vertical — you can always crop to square, harder to
+                  go other way</li>
+              </ul>
+
+              <strong style="display:block;margin-top:12px">Audio Quality (Often Overlooked!):</strong>
+              <ul class="list">
+                <li><strong>Built-in Mic:</strong> OK for outdoor B-roll, NOT ideal for talking</li>
+                <li><strong>Lavalier Mic:</strong> RM30-100 clip-on mic = HUGE quality boost. Plug into phone headphone
+                  jack or USB-C</li>
+                <li><strong>Environment:</strong> Record indoors when possible. Outdoors: watch for wind (cup hand
+                  around mic)</li>
+                <li><strong>Test Recording:</strong> ALWAYS record 5-second test, listen with headphones before full
+                  shoot</li>
+                <li><strong>Background Noise:</strong> Turn off fans, AC, close windows during recording</li>
+                <li><strong>Voice Level:</strong> Speak clearly, project voice, don't shout. Aim for -12dB to -6dB in
+                  editor</li>
+              </ul>
+
+              <strong style="display:block;margin-top:12px">Filming Techniques:</strong>
+              <ul class="list">
+                <li><strong>Stabilization:</strong> Use both hands, elbows against body, or cheap phone tripod (RM20-50)
+                </li>
+                <li><strong>Eye Line:</strong> Look at camera lens, not screen — creates eye contact with viewer</li>
+                <li><strong>Framing for Talking Head:</strong>
+                  <ul>
+                    <li>Headroom: Small gap above head (not cutting through forehead)</li>
+                    <li>Nose Room: If looking left/right, leave space in direction of gaze</li>
+                    <li>Chest to top of head in frame (not full body unless intentional)</li>
+                  </ul>
+                </li>
+                <li><strong>B-Roll:</strong> Shoot 5-10 extra clips of relevant visuals (hands working, location shots,
+                  etc.) to cover edits</li>
+                <li><strong>Multiple Takes:</strong> Record 3 takes of each line — pick best in edit</li>
+                <li><strong>Slate:</strong> Say "Take 1, Take 2" at start of each recording for easy identification</li>
+              </ul>
+
+              <strong style="display:block;margin-top:12px">Lighting for Video (Same as Photo but MORE
+                Important):</strong>
+              <ul class="list">
+                <li><strong>3-Point Lighting (Ideal Setup):</strong>
+                  <ul>
+                    <li>Key light: Main light 45° from camera (window or ring light)</li>
+                    <li>Fill light: Opposite side, softer (reflector or second light)</li>
+                    <li>Back light: Behind subject, separates from background (optional)</li>
+                  </ul>
+                </li>
+                <li><strong>Budget Setup:</strong> One window + white poster board as reflector = 80% as good</li>
+                <li><strong>Avoid:</strong> Overhead lights (create eye shadows), direct sun (too harsh), backlighting
+                  without fill</li>
+              </ul>
+
+              <div class="code" style="margin-top:10px">
+                <strong>Pre-Shoot Checklist:</strong>
+                <pre>✅ Phone charged (80%+) & storage available (5GB+ free)
+✅ Settings: 1080p/4K, 30fps, High Quality
+✅ Orientation correct (vertical for Reels/TikTok)
+✅ Lighting checked — face clearly visible
+✅ Audio test done — voice clear, no background noise
+✅ Tripod/stabilization ready (or steady hand technique)
+✅ Background clean, non-distracting
+✅ Script/talking points ready (don't memorize word-for-word)
+✅ Do Not Disturb mode ON
+✅ 3-5 takes planned</pre>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details>
+          <summary>✂️ Video Editing on Phone (CapCut Workflow)</summary>
+          <div class="template">
+            <div class="small">
+              <strong>CapCut Step-by-Step (30-60s Video):</strong>
+              <ol class="list">
+                <li><strong>Import:</strong> Tap "New Project" → Select your video clips</li>
+                <li><strong>Trim:</strong> Select clip → Trim → Cut out mistakes, long pauses, "umms"</li>
+                <li><strong>Auto Captions (CRITICAL):</strong>
+                  <ul>
+                    <li>Tap "Text" → "Auto Captions"</li>
+                    <li>Select language (Bahasa Malaysia/English)</li>
+                    <li>Let it generate → Review and fix errors (AI isn't perfect)</li>
+                    <li>Style: Choose readable font, white text with black stroke or colored background</li>
+                  </ul>
+                </li>
+                <li><strong>B-Roll Insert:</strong> Split main video → Insert B-roll → Lower main audio, keep voice</li>
+                <li><strong>Transitions:</strong> Use sparingly. "Dissolve" is safest. Avoid flashy unless comedic</li>
+                <li><strong>Text Overlays:</strong> Add key points or stats on screen for emphasis</li>
+                <li><strong>Music (Background):</strong>
+                  <ul>
+                    <li>CapCut library = copyright-free</li>
+                    <li>Keep volume LOW (10-20%) — voice is priority</li>
+                    <li>Fade in/out at start/end</li>
+                  </ul>
+                </li>
+                <li><strong>Effects:</strong> Minimal. "Adjust" for color correction if needed</li>
+                <li><strong>Export:</strong> 1080p, 30fps, Smart HDR ON → Save to Camera Roll</li>
+              </ol>
+
+              <strong style="display:block;margin-top:12px">CapCut Time-Saving Features:</strong>
+              <ul class="list">
+                <li><strong>Templates:</strong> Use trending templates (but customize text/clips)</li>
+                <li><strong>Keyframe:</strong> Create zoom-ins or pans for static shots</li>
+                <li><strong>Remove Background:</strong> Auto green-screen effect (person only)</li>
+                <li><strong>Voice Effects:</strong> Avoid unless for comedic content</li>
+                <li><strong>Speed:</strong> 1.1-1.2x speed = tighter pacing without sounding rushed</li>
+              </ul>
+
+              <strong style="display:block;margin-top:12px">Alternative Apps:</strong>
+              <ul class="list">
+                <li><strong>InShot:</strong> Simpler interface, good for quick edits</li>
+                <li><strong>VN:</strong> More advanced, keyframing, color grading</li>
+                <li><strong>KineMaster:</strong> Multi-layer editing, green screen</li>
+                <li><strong>Adobe Premiere Rush:</strong> Professional features, cross-device sync</li>
+              </ul>
+
+              <div class="code" style="margin-top:10px">
+                <strong>Editing Workflow Checklist:</strong>
+                <pre>✅ Cut dead air & mistakes
+✅ Auto-captions added & corrected
+✅ Background music (low volume)
+✅ Key points shown as text overlays
+✅ B-roll covers any cuts/awkward moments
+✅ Color looks consistent (adjust if needed)
+✅ First 3 seconds = hook is strong
+✅ Ending has clear CTA
+✅ Exported in correct format & resolution
+✅ Test view on phone before posting</pre>
+              </div>
+
+              <div class="code" style="margin-top:10px">
+                <strong>AI Video Edit Suggestions:</strong>
+                <pre id="videoEditAI">"I have a [length] video about [topic]. The raw footage includes [describe content]. Suggest a step-by-step edit workflow including:
+- Where to trim/cut
+- What text overlays to add
+- B-roll suggestions
+- Music style
+- Pacing adjustments
+Goal: Make it engaging for [Instagram Reels/TikTok/YouTube Shorts] audience."</pre>
+                <button class="btn" onclick="copyText('videoEditAI')">Copy</button>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details>
+          <summary>📊 Technical Specs by Platform (Quick Reference)</summary>
+          <div class="template">
+            <div class="code">
+              <pre><strong>Instagram:</strong>
+• Feed Photo: 1080 x 1080px (1:1) or 1080 x 1350px (4:5)
+• Feed Video: Up to 60s, 1080 x 1350px (4:5) or 1080 x 1920px (9:16)
+• Reels: 15-90s, 1080 x 1920px (9:16), 30fps
+• Stories: 15s per slide, 1080 x 1920px (9:16)
+• File size: Max 100MB video, 30MB photo
+
+<strong>TikTok:</strong>
+• Video: 15s-10min, 1080 x 1920px (9:16), 30fps
+• File size: Max 287.6MB (iOS), 72MB (Android)
+• Format: MP4, MOV
+
+<strong>Facebook:</strong>
+• Feed Photo: 1200 x 630px (recommended)
+• Feed Video: 1280 x 720px (16:9) or 1080 x 1080px (1:1)
+• Stories: 1080 x 1920px (9:16)
+• Video length: Up to 240min (but keep under 3min for engagement)
+
+<strong>YouTube Shorts:</strong>
+• Video: 15-60s, 1080 x 1920px (9:16), 30/60fps
+• Vertical orientation required
+
+<strong>X/Twitter:</strong>
+• Photo: 1600 x 900px (16:9)
+• Video: Up to 2:20 (verified: 10min), 1280 x 720px minimum
+• File size: Max 512MB</pre>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <section class="card" id="media">
+        <h2 style="font-size:16px">📰 Tackling External Media — Complete Outreach Guide</h2>
+        <p class="muted small">Build relationships with journalists and respond professionally to press coverage</p>
+
+        <details open>
+          <summary>Building Your Media Kit (30-Minute Setup)</summary>
+          <div class="template">
+            <p class="small muted">Create a one-page digital press kit accessible from your phone</p>
+
+            <strong>What to Include:</strong>
+            <ol class="list small">
+              <li><strong>One-page Bio:</strong>
+                <ul>
+                  <li>Full name, position, constituency/area</li>
+                  <li>3-4 sentence professional bio</li>
+                  <li>Key accomplishments (3-5 bullets)</li>
+                  <li>Education & background (2-3 lines)</li>
+                </ul>
+              </li>
+
+              <li><strong>High-Resolution Photos (3-5 images):</strong>
+                <ul>
+                  <li>Professional headshot (suit/formal)</li>
+                  <li>Casual/approachable photo</li>
+                  <li>Action shot (event, community work)</li>
+                  <li>All photos: 300dpi, 2000px+ width, well-lit, high quality</li>
+                </ul>
+              </li>
+
+              <li><strong>Contact Information:</strong>
+                <ul>
+                  <li>Media liaison name & direct phone/WhatsApp</li>
+                  <li>Email (press@yourname.com or similar)</li>
+                  <li>Social media handles</li>
+                  <li>Website/linktree</li>
+                </ul>
+              </li>
+
+              <li><strong>Key Messages (3-5 main policy positions):</strong>
+                <ul>
+                  <li>One paragraph each on your top issues</li>
+                  <li>Data/statistics to support claims</li>
+                  <li>Quotable one-liners for each</li>
+                </ul>
+              </li>
+
+              <li><strong>Recent Accomplishments/News:</strong>
+                <ul>
+                  <li>Links to 3-5 recent positive press mentions</li>
+                  <li>Recent initiatives or programs launched</li>
+                </ul>
+              </li>
+            </ol>
+
+            <strong style="display:block;margin-top:12px">How to Create (Using Phone):</strong>
+            <ol class="list small">
+              <li>Create Google Doc or Canva document titled "[Your Name] Media Kit"</li>
+              <li>Add sections above with your information</li>
+              <li>Upload photos to Google Drive folder</li>
+              <li>Set sharing to "Anyone with link can view"</li>
+              <li>Save shortened link (bit.ly or tinyurl) → Easy to share via WhatsApp/Email</li>
+            </ol>
+
+            <div class="code" style="margin-top:10px">
+              <strong>AI Media Kit Writer:</strong>
+              <pre id="mediaKitAI">"Create a professional media kit bio for [Your Name], a [position] candidate in [area]. Include:
+
+Background: [Brief summary of experience]
+Education: [Degrees/institutions]
+Key Issues: [Your top 3 policy focuses]
+Accomplishments: [Notable achievements]
+
+Write in third person, professional tone, 150-200 words. Then create 3 quotable one-liners about my platform."</pre>
+              <button class="btn" onclick="copyText('mediaKitAI')">Copy</button>
+            </div>
+          </div>
+        </details>
+
+        <details>
+          <summary>Finding & Contacting Journalists (Phone Method)</summary>
+          <div class="template">
+            <p class="small muted">Build a media contact list in 60 minutes</p>
+
+            <strong>Step 1: Identify Relevant Journalists</strong>
+            <ol class="list small">
+              <li><strong>Local newspapers:</strong> Visit website, find "Contact" or "About" page, note political
+                reporters</li>
+              <li><strong>National media:</strong> The Star, New Straits Times, Malaysiakini, Free Malaysia Today, Malay
+                Mail</li>
+              <li><strong>TV/Radio:</strong> RTM, TV3, Astro Awani — note political desk contacts</li>
+              <li><strong>Online/Independent:</strong> Agenda Daily, The Edge, Sinar Daily</li>
+              <li><strong>Twitter/X Search:</strong> Search "[Your State] journalist" or "[Your Area] reporter" — find
+                their profiles</li>
+            </ol>
+
+            <strong style="display:block;margin-top:12px">Step 2: Gather Contact Info</strong>
+            <ul class="list small">
+              <li>Check Twitter/X bio for email</li>
+              <li>LinkedIn profile often has contact methods</li>
+              <li>Newsroom general email: news@publication.com (as backup)</li>
+              <li>WhatsApp: Some journalists list it publicly — always ask permission before adding</li>
+            </ul>
+
+            <strong style="display:block;margin-top:12px">Step 3: Organize in Phone</strong>
+            <ul class="list small">
+              <li>Create Google Sheets: "Media Contacts"</li>
+              <li>Columns: Name | Outlet | Beat (Politics/Local/etc) | Email | Phone | Twitter | Notes</li>
+              <li>Add to phone contacts with tag [MEDIA] for easy filtering</li>
+            </ul>
+
+            <strong style="display:block;margin-top:12px">First Contact Template (Email/WhatsApp):</strong>
+            <div class="code" style="margin-top:8px">
+              <pre id="introJournalist">Subject: Introduction — [Your Name], [Position] Candidate
+
+Hi [Journalist Name],
+
+I'm [Your Name], [position] candidate for [area]. I've been following your coverage of [specific story they wrote], and I appreciate your thorough reporting.
+
+I wanted to introduce myself as a resource for future stories related to [your key issues: housing, education, etc.]. I'm happy to:
+• Provide expert commentary
+• Share on-the-ground perspectives from [your area]
+• Respond to inquiries quickly (usually within 2 hours)
+
+My media kit is here: [link]
+
+No pressure — just wanted to be on your radar. Feel free to reach out anytime.
+
+Best regards,
+[Your Name]
+[Phone/WhatsApp]
+[Email]</pre>
+              <button class="btn" onclick="copyText('introJournalist')">Copy</button>
+            </div>
+          </div>
+        </details>
+
+        <details>
+          <summary>Pitching Stories to Media</summary>
+          <div class="template">
+            <p class="small muted">How to make your story newsworthy</p>
+
+            <strong>What Makes News (The 7 Factors):</strong>
+            <ol class="list small">
+              <li><strong>Timeliness:</strong> Is it happening now or soon?</li>
+              <li><strong>Impact:</strong> How many people does it affect?</li>
+              <li><strong>Proximity:</strong> Is it local to their audience?</li>
+              <li><strong>Conflict:</strong> Is there a problem being solved or opposition?</li>
+              <li><strong>Human Interest:</strong> Is there a compelling personal story?</li>
+              <li><strong>Novelty:</strong> Is it unusual or first-time?</li>
+              <li><strong>Prominence:</strong> Does it involve well-known people/places?</li>
+            </ol>
+
+            <strong style="display:block;margin-top:12px">Pitch Email Template (News Angle):</strong>
+            <div class="code" style="margin-top:8px">
+              <pre id="pitchNews">Subject: Story Idea: [Attention-grabbing headline]
+
+Hi [Name],
+
+Quick pitch for your [section/beat]:
+
+**The Story:** [One-sentence summary of what's happening]
+
+**Why Now:** [Timeliness factor — event date, recent development, trending topic]
+
+**Impact:** [How many people affected, specific numbers if available]
+
+**Angle:** [Unique perspective or hook — why YOUR story is different]
+
+**Available:**
+• Interviews with [who]
+• Photos/video of [what]
+• Data/documents: [what you can provide]
+
+Press release attached. I'm available [days/times] for interview.
+
+Happy to discuss further. Best way to reach me: [phone/WhatsApp]
+
+Thanks,
+[Name]</pre>
+              <button class="btn" onclick="copyText('pitchNews')">Copy</button>
+            </div>
+
+            <strong style="display:block;margin-top:12px">Follow-Up Strategy:</strong>
+            <ul class="list small">
+              <li><strong>Timing:</strong> Send pitch by 9am (morning newsroom planning) or 2pm (afternoon cycle)</li>
+              <li><strong>Follow-up:</strong> If no response in 24 hours, one polite follow-up WhatsApp/email: "Just
+                checking if you received this?"</li>
+              <li><strong>Don't:</strong> Call repeatedly, send long emails, pitch same story to 10 outlets (unless
+                media alert)</li>
+              <li><strong>Do:</strong> Build relationships first, be responsive, provide value, respect deadlines</li>
+            </ul>
+          </div>
+        </details>
+
+        <details>
+          <summary>Responding to Negative Press (Crisis Protocol)</summary>
+          <div class="template">
+            <p class="small muted">When the story isn't positive — how to respond professionally</p>
+
+            <strong>The 4-Step Response Framework:</strong>
+            <ol class="list small">
+              <li><strong>Acknowledge (within 2 hours):</strong>
+                <ul>
+                  <li>"We've seen the article in [publication]. We're reviewing the claims and will respond with full
+                    facts shortly."</li>
+                  <li>Don't ignore — silence = guilt in public perception</li>
+                </ul>
+              </li>
+
+              <li><strong>Investigate (2-6 hours):</strong>
+                <ul>
+                  <li>Verify what's true, what's false, what's opinion</li>
+                  <li>Gather documents/evidence to support your side</li>
+                  <li>Consult with legal if defamatory (but don't threaten unless necessary)</li>
+                </ul>
+              </li>
+
+              <li><strong>Respond (within 24 hours):</strong>
+                <ul>
+                  <li>Correct factual errors with evidence</li>
+                  <li>Provide context if misrepresented</li>
+                  <li>Address concerns if valid</li>
+                  <li>State your position clearly</li>
+                </ul>
+              </li>
+
+              <li><strong>Follow-Up Actions:</strong>
+                <ul>
+                  <li>Post your response on your channels</li>
+                  <li>Send to other journalists (your side of the story)</li>
+                  <li>Offer interview/clarification to original reporter</li>
+                  <li>Monitor for corrections/updates</li>
+                </ul>
+              </li>
+            </ol>
+
+            <strong style="display:block;margin-top:12px">Response Template (Factual Errors):</strong>
+            <div class="code" style="margin-top:8px">
+              <pre id="responseError">Subject: Correction Request — [Article Headline]
+
+Dear [Editor Name / Journalist Name],
+
+Thank you for covering [topic] in your article "[headline]" published [date].
+
+However, we must respectfully correct several factual errors:
+
+**Error 1:** The article states "[quote from article]"
+**Fact:** [Correct information with source/evidence]
+
+**Error 2:** [If multiple errors, repeat format]
+
+We've attached [supporting documents/photos/data] for verification.
+
+We appreciate objective reporting and request a correction be published. We're happy to provide additional information or an on-the-record statement.
+
+Please confirm receipt.
+
+Respectfully,
+[Name]
+[Title]
+[Contact]</pre>
+              <button class="btn" onclick="copyText('responseError')">Copy</button>
+            </div>
+
+            <strong style="display:block;margin-top:12px">Response Template (Misrepresentation/Context):</strong>
+            <div class="code" style="margin-top:8px">
+              <pre id="responseContext">Subject: Response to [Article Headline] — Additional Context
+
+Dear [Name],
+
+We read your article on [topic]. While we appreciate the coverage, we'd like to provide important context that was not included:
+
+[2-3 paragraphs providing your perspective, with facts and data]
+
+**Our Position:**
+[Clear statement of your stance]
+
+**Supporting Evidence:**
+[What you can provide to strengthen your case]
+
+We believe this context is important for your readers to have a complete picture. We'd welcome the opportunity to discuss further or provide an interview.
+
+Thank you for your consideration.
+
+Best regards,
+[Name]</pre>
+              <button class="btn" onclick="copyText('responseContext')">Copy</button>
+            </div>
+
+            <strong style="display:block;margin-top:12px">What NOT to Do:</strong>
+            <ul class="list small">
+              <li>❌ Threaten legal action in first response (escalates unnecessarily)</li>
+              <li>❌ Attack the journalist personally</li>
+              <li>❌ Say "No comment" (sounds guilty)</li>
+              <li>❌ Lie or exaggerate to counter their claims</li>
+              <li>❌ Get emotional in written/recorded responses</li>
+              <li>❌ Respond to opinion pieces as if they're news (you can write your own op-ed instead)</li>
+            </ul>
+
+            <strong style="display:block;margin-top:12px">When to Go Public with Your Response:</strong>
+            <ul class="list small">
+              <li>✅ After you've contacted the publication directly first</li>
+              <li>✅ If errors are serious and affecting your reputation</li>
+              <li>✅ If publication refuses correction despite clear evidence</li>
+              <li>✅ If story is viral and you need to set record straight quickly</li>
+            </ul>
+
+            <div class="code" style="margin-top:10px">
+              <strong>AI Crisis Response Helper:</strong>
+              <pre id="crisisResponseAI">"I need to respond to a news article that [describes the situation/claims made]. The factual errors/misrepresentations are: [list them]. Help me write a professional response that:
+1. Stays calm and factual
+2. Corrects specific errors with evidence
+3. Provides important context
+4. Offers to cooperate with journalist
+5. Maintains credibility
+Keep it under 300 words."</pre>
+              <button class="btn" onclick="copyText('crisisResponseAI')">Copy</button>
+            </div>
+          </div>
+        </details>
+
+        <details>
+          <summary>Malaysian Media Landscape — Key Contacts</summary>
+          <div class="template">
+            <p class="small muted">Quick reference for major Malaysian media outlets</p>
+
+            <div class="code">
+              <pre><strong>Major English Language Media:</strong>
+• The Star: news@thestar.com.my | @staronline
+• New Straits Times: news@nst.com.my | @NST_Online
+• Malay Mail: editorial@malaymail.com | @MalayMail
+• The Edge: editorial@theedgemalaysia.com | @theedgemalaysia
+• Malaysiakini: newsdesk@malaysiakini.com | @malaysiakini
+• Free Malaysia Today: editor@freemalaysiatoday.com | @fmtoday
+
+<strong>Bahasa Malaysia Media:</strong>
+• Utusan Malaysia: utusanp@utusan.com.my | @utusan_malaysia
+• Berita Harian: bharian@nstp.com.my | @BHarian
+• Harian Metro: hmetro@nstp.com.my | @HMetroMY
+• Sinar Harian: digital@sinarharian.com.my | @SinarOnline
+
+<strong>TV/Radio:</strong>
+• Astro Awani: newsdesk@astroawani.com | @501Awani
+• RTM: webmaster@rtm.gov.my | @rtm_malaysia
+• BFM 89.9: ask@bfm.my | @BFMradio
+
+<strong>Independent/Digital:</strong>
+• Agenda Daily: editor@agendadaily.com | @agendadaily
+• The Vibes: info@thevibes.com | @getvibes
+• The Malaysian Insight: newsdesk@themalaysianinsight.com | @msianinsight
+
+Note: Always check current contact info on their websites before reaching out.</pre>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <section class="card">
+        <h2 style="font-size:16px">Crisis / Issue Checklist (rapid response)</h2>
+        <ol class="list small">
+          <li>Verify facts (yes/no) — if unsure, say "We are looking into this" not speculation.</li>
+          <li>Draft holding statement (30–60 min)</li>
+          <li>Approve with campaign lead, then post & send to media</li>
+          <li>Monitor for 24–72 hours and log key mentions/screenshots</li>
+          <li>Follow-up longer statement or live Q&A when required</li>
+        </ol>
+      </section>
+
+      <section class="card" id="engagement">
+        <h2 style="font-size:16px">🚀 Engagement Boosting & Creative Content Ideas</h2>
+
+        <details open>
+          <summary>Proven Content Formats That Drive Engagement</summary>
+          <div class="template">
+            <ul class="list small">
+              <li><strong>Micro Q&A Series:</strong>
+                <ul>
+                  <li>30-45s videos answering one voter question</li>
+                  <li>Format: "[Name] asks: [Question]" on-screen → Your answer → "Send your questions via DM"</li>
+                  <li>Post 2-3x per week — builds authority & accessibility</li>
+                </ul>
+              </li>
+
+              <li><strong>Behind-The-Scenes (BTS) Content:</strong>
+                <ul>
+                  <li>Morning routine, prep for events, travel to meetings</li>
+                  <li>Shows authenticity — "I'm human like you"</li>
+                  <li>Film with selfie camera, casual tone</li>
+                  <li>Examples: "5am start for [event]", "Preparing for tonight's debate", "Meeting with community
+                    leaders"</li>
+                </ul>
+              </li>
+
+              <li><strong>Before/After or Progress Updates:</strong>
+                <ul>
+                  <li>Show problems you're solving: "This playground was broken → Now it's fixed"</li>
+                  <li>Carousel posts work well: Slide 1 = Before, Slide 2 = After, Slide 3 = What's next</li>
+                </ul>
+              </li>
+
+              <li><strong>User-Generated Content (UGC) Campaigns:</strong>
+                <ul>
+                  <li>Create a branded hashtag: #[YourName]For[Area]</li>
+                  <li>Ask supporters to share stories: "Why I support [Name]"</li>
+                  <li>Repost best submissions (with permission) to your Stories/Feed</li>
+                  <li>Run monthly contests: Best story gets featured + small prize</li>
+                </ul>
+              </li>
+
+              <li><strong>Interactive Stories & Polls:</strong>
+                <ul>
+                  <li>Instagram: Question stickers, Poll stickers, Quiz stickers</li>
+                  <li>Example polls: "Which issue should we tackle first? A) Housing B) Jobs"</li>
+                  <li>Share results in next Story: "You voted — here's our plan"</li>
+                  <li>Telegram: Built-in poll feature for group chats</li>
+                </ul>
+              </li>
+
+              <li><strong>"A Day In The Life" Series:</strong>
+                <ul>
+                  <li>Document full day in 8-10 Stories or one 60s Reel</li>
+                  <li>Time-stamped updates: "6am Morning prep → 9am Community visit → 2pm Policy discussion → 8pm Family
+                    time"</li>
+                  <li>Humanizes you, shows work ethic</li>
+                </ul>
+              </li>
+
+              <li><strong>Myth-Busting Series:</strong>
+                <ul>
+                  <li>Format: "MYTH: [false belief]" → "FACT: [truth with source]"</li>
+                  <li>Use text overlays, clear graphics</li>
+                  <li>Highly shareable — people love correcting misinformation</li>
+                </ul>
+              </li>
+
+              <li><strong>Testimonial/Success Story Features:</strong>
+                <ul>
+                  <li>Interview community members you've helped</li>
+                  <li>Format: 30s video of them telling their story → You adding context</li>
+                  <li>Always get written permission before posting</li>
+                </ul>
+              </li>
+
+              <li><strong>Weekly Recap/Roundup:</strong>
+                <ul>
+                  <li>Sunday post: "This week we [accomplished X, Y, Z]"</li>
+                  <li>Carousel format with photos from each activity</li>
+                  <li>Ends with: "Next week: [preview upcoming events]"</li>
+                </ul>
+              </li>
+
+              <li><strong>"Did You Know?" Educational Series:</strong>
+                <ul>
+                  <li>Share surprising stats or facts about your area/issues</li>
+                  <li>Example: "Did you know [Area] has [X] families below poverty line? Here's what we're doing..."
+                  </li>
+                  <li>Graphics perform well — use Canva templates</li>
+                </ul>
+              </li>
+
+              <li><strong>Live Q&A Sessions:</strong>
+                <ul>
+                  <li>Instagram Live or Facebook Live once/month</li>
+                  <li>Announce 24hrs ahead: "Join me tomorrow 8pm — Ask anything"</li>
+                  <li>Prepare 5 questions in case it's slow at start</li>
+                  <li>Save and repost best moments as Reels</li>
+                </ul>
+              </li>
+
+              <li><strong>Collaborative Posts:</strong>
+                <ul>
+                  <li>Tag and feature other community organizations</li>
+                  <li>Joint Instagram Lives with local leaders</li>
+                  <li>Cross-promote: "Check out the great work [Organization] is doing"</li>
+                </ul>
+              </li>
+            </ul>
+
+            <div class="code" style="margin-top:10px">
+              <strong>AI Content Idea Generator:</strong>
+              <pre id="contentIdeas">"Generate 10 creative social media content ideas for a political candidate focused on [your top issues]. Target audience: [demographic]. Include:
+- Content format (video/photo/carousel/graphic)
+- Hook/headline
+- Key message
+- Call-to-action
+Make them engaging and shareable for Malaysian voters."</pre>
+              <button class="btn" onclick="copyText('contentIdeas')">Copy</button>
+            </div>
+          </div>
+        </details>
+
+        <details>
+          <summary>Optimal Posting Times & Frequency</summary>
+          <div class="template">
+            <p class="small muted">When to post for maximum reach (Malaysian audience)</p>
+
+            <div class="code">
+              <strong>General Best Times (Based on Malaysian habits):</strong>
+              <pre><strong>Weekdays:</strong>
+7:00-9:00am — Morning commute, checking phones
+12:00-1:00pm — Lunch break scrolling
+6:00-9:00pm — After work, peak engagement time
+
+<strong>Weekends:</strong>
+10:00am-12:00pm — Late morning browsing
+7:00-10:00pm — Evening leisure time
+
+<strong>Platform-Specific:</strong>
+• Instagram: 12pm-1pm, 7pm-9pm daily
+• Facebook: 1pm-3pm weekdays, 12pm-1pm weekends
+• TikTok: 6pm-10pm (youth audience active late)
+• X/Twitter: 8am-10am, 12pm, 5pm-6pm (news cycle times)
+• LinkedIn: 7:30am-8:30am, 12pm, 5pm-6pm weekdays
+
+Note: Check YOUR audience insights — every demographic differs!</pre>
+            </div>
+
+            <strong style="display:block;margin-top:12px">Posting Frequency Guide:</strong>
+            <ul class="list small">
+              <li><strong>Instagram Feed:</strong> 3-5 posts/week (don't overpost)</li>
+              <li><strong>Instagram Reels:</strong> 4-7/week (algorithm favors Reels)</li>
+              <li><strong>Instagram Stories:</strong> 5-10/day (they disappear, so post more)</li>
+              <li><strong>Facebook:</strong> 1-2 posts/day</li>
+              <li><strong>TikTok:</strong> 1-3/day (volume platform)</li>
+              <li><strong>X/Twitter:</strong> 3-5 tweets/day (fast-moving feed)</li>
+              <li><strong>WhatsApp/Telegram Groups:</strong> 1-2 messages/day max (avoid spam perception)</li>
+            </ul>
+
+            <strong style="display:block;margin-top:12px">Content Calendar Formula (Weekly):</strong>
+            <div class="code" style="margin-top:8px">
+              <pre>Monday: Motivational/Week preview
+Tuesday: Educational (issue explainer)
+Wednesday: Community spotlight/testimonial
+Thursday: Behind-the-scenes / personal
+Friday: Event announcement / CTA
+Saturday: Engagement post (poll, question)
+Sunday: Reflection / weekly recap
+
+Adjust based on your events & news cycle!</pre>
+            </div>
+          </div>
+        </details>
+
+        <details>
+          <summary>Engagement Tactics That Work</summary>
+          <div class="template">
+            <ul class="list small">
+              <li><strong>Reply to EVERY Comment (First Hour):</strong>
+                <ul>
+                  <li>Algorithm boosts posts with high early engagement</li>
+                  <li>Even "Thanks!" or 👍 counts — acknowledge your audience</li>
+                  <li>Ask follow-up questions to extend conversation</li>
+                </ul>
+              </li>
+
+              <li><strong>Use Engaging CTAs (Call-To-Actions):</strong>
+                <ul>
+                  <li>Weak: "Follow for more" → Strong: "Tag someone who needs to hear this"</li>
+                  <li>Weak: "Share this" → Strong: "Do you agree or disagree? Comment below"</li>
+                  <li>Weak: "Click link" → Strong: "DM me 'INFO' for the full document"</li>
+                </ul>
+              </li>
+
+              <li><strong>Leverage "Save" Feature:</strong>
+                <ul>
+                  <li>"Save this for later" CTA = algorithm boost (high save rate = valuable content)</li>
+                  <li>Works well for educational carousels, templates, infographics</li>
+                </ul>
+              </li>
+
+              <li><strong>Tag Strategically:</strong>
+                <ul>
+                  <li>Tag relevant people/organizations in posts (not spam — genuine mentions)</li>
+                  <li>They often repost, exposing you to their audience</li>
+                  <li>Location tags = local discovery boost</li>
+                </ul>
+              </li>
+
+              <li><strong>Create "Comment to Enter" Opportunities:</strong>
+                <ul>
+                  <li>"Comment your biggest concern and I'll respond to top 10"</li>
+                  <li>"Share your story in comments — best one featured next week"</li>
+                  <li>Drives comments = algorithm loves it</li>
+                </ul>
+              </li>
+
+              <li><strong>Use Trending Sounds/Templates (TikTok/Reels):</strong>
+                <ul>
+                  <li>Adapt trending formats to your message</li>
+                  <li>Don't force it — only if authentic</li>
+                  <li>Check "Trending" tab daily for inspiration</li>
+                </ul>
+              </li>
+
+              <li><strong>Cross-Promote Across Platforms:</strong>
+                <ul>
+                  <li>"Saw my TikTok? Full statement on Facebook"</li>
+                  <li>"More photos on Instagram" → drive traffic between platforms</li>
+                </ul>
+              </li>
+
+              <li><strong>Analyze & Double Down:</strong>
+                <ul>
+                  <li>Check Insights weekly: What performed best?</li>
+                  <li>Make more of that content type</li>
+                  <li>Test times: Post same content type at different times, compare results</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </details>
+
+        <details>
+          <summary>Building a Community (Not Just Followers)</summary>
+          <div class="template">
+            <p class="small muted">Strategies to turn followers into active supporters</p>
+            <ul class="list small">
+              <li><strong>Create Exclusive Groups:</strong>
+                <ul>
+                  <li>WhatsApp/Telegram group for core supporters (max 200-300 people for manageability)</li>
+                  <li>Share early updates, ask opinions before public announcements</li>
+                  <li>Makes them feel like insiders → stronger loyalty</li>
+                </ul>
+              </li>
+
+              <li><strong>Recognize Top Supporters Publicly:</strong>
+                <ul>
+                  <li>"Shout-out Saturday" — feature active supporters (with permission)</li>
+                  <li>Thank volunteers by name in posts</li>
+                  <li>People support harder when appreciated</li>
+                </ul>
+              </li>
+
+              <li><strong>Respond to DMs Personally (When Possible):</strong>
+                <ul>
+                  <li>Even if it's a quick voice note or video reply</li>
+                  <li>Personal touch = they'll tell friends "I messaged [Name] and they actually replied!"</li>
+                </ul>
+              </li>
+
+              <li><strong>Host In-Person Meetups (Small Scale):</strong>
+                <ul>
+                  <li>Coffee with 10-15 online supporters monthly</li>
+                  <li>Document on social media (with permission)</li>
+                  <li>Online community becomes real-world community</li>
+                </ul>
+              </li>
+
+              <li><strong>Empower Supporters to Create Content:</strong>
+                <ul>
+                  <li>Provide shareable graphics/templates</li>
+                  <li>"Download and share on your stories"</li>
+                  <li>Make advocacy easy for them</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+
+      <!-- Quick Workflow Tab -->
+      <div class="tab-content" id="workflow">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">⚡ Quick Flow (What to teach, step by step)</h2>
+              <p class="card-subtitle">Portable workflow: research → draft → produce → post → amplify</p>
+            </div>
+          </div>
+
+          <div class="list">
+            <div class="list-item">
+              <div class="list-number">1</div>
+              <div>
+                <strong>Issue Awareness & Research</strong><br>
+                <span class="card-subtitle">Identify facts, verify sources, collect quotes (phone apps + AI
+                  prompts)</span>
+              </div>
+            </div>
+            <div class="list-item">
+              <div class="list-number">2</div>
+              <div>
+                <strong>Decide Message & Tone</strong><br>
+                <span class="card-subtitle">Official statement vs. quick social response vs. rebuttal</span>
+              </div>
+            </div>
+            <div class="list-item">
+              <div class="list-number">3</div>
+              <div>
+                <strong>Draft Script & Caption</strong><br>
+                <span class="card-subtitle">Short lines, 1–2 sentence hook, call-to-action</span>
+              </div>
+            </div>
+            <div class="list-item">
+              <div class="list-number">4</div>
+              <div>
+                <strong>Shoot (phone)</strong><br>
+                <span class="card-subtitle">Simple setup, 30–90s vertical video or 60–90s horizontal when needed</span>
+              </div>
+            </div>
+            <div class="list-item">
+              <div class="list-number">5</div>
+              <div>
+                <strong>Edit (phone)</strong><br>
+                <span class="card-subtitle">Trim, add captions, b-roll, lower-thirds, subtitles</span>
+              </div>
+            </div>
+            <div class="list-item">
+              <div class="list-number">6</div>
+              <div>
+                <strong>Post & Map Feed</strong><br>
+                <span class="card-subtitle">Platform-optimised copy, schedule, IG feed layout mapping</span>
+              </div>
+            </div>
+            <div class="list-item">
+              <div class="list-number">7</div>
+              <div>
+                <strong>Amplify & Media Outreach</strong><br>
+                <span class="card-subtitle">Send to journalists, publish press release, share on WhatsApp/Telegram
+                  groups</span>
+              </div>
+            </div>
+            <div class="list-item">
+              <div class="list-number">8</div>
+              <div>
+                <strong>Monitor & Respond</strong><br>
+                <span class="card-subtitle">Watch reactions, prepare short replies, escalate to official statement when
+                  necessary</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="expandable">
+          <div class="expandable-header">
+            <span>Tools & mobile apps used (tap to expand)</span>
+            <span class="expandable-icon">▼</span>
+          </div>
+          <div class="expandable-content">
+            <div class="list">
+              <div class="list-item">
+                <span>•</span>
+                <span><strong>Research/Notes:</strong> Chrome/Brave, Google Lens, Google Keep, Notion mobile, Telegram
+                  channels</span>
+              </div>
+              <div class="list-item">
+                <span>•</span>
+                <span><strong>Script & AI help:</strong> ChatGPT or mobile AI apps, Google Docs, Microsoft Word
+                  mobile</span>
+              </div>
+              <div class="list-item">
+                <span>•</span>
+                <span><strong>Shooting:</strong> Built-in Camera, Open Camera (Android), FiLMiC Pro (advanced)</span>
+              </div>
+              <div class="list-item">
+                <span>•</span>
+                <span><strong>Editing:</strong> CapCut, InShot, VN, KineMaster, Adobe Premiere Rush, Canva mobile</span>
+              </div>
+              <div class="list-item">
+                <span>•</span>
+                <span><strong>Photos & color:</strong> Lightroom Mobile, Snapseed, Canva</span>
+              </div>
+              <div class="list-item">
+                <span>•</span>
+                <span><strong>Assets & design:</strong> Canva, Over, CapCut templates</span>
+              </div>
+              <div class="list-item">
+                <span>•</span>
+                <span><strong>Distribution:</strong> Instagram, Facebook, TikTok, X, YouTube Shorts, Telegram, WhatsApp,
+                  Email</span>
+              </div>
+              <div class="list-item">
+                <span>•</span>
+                <span><strong>Media contact & PR:</strong> Gmail, WhatsApp, Signal, Press release templates in
+                  Docs</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">🚨 Crisis / Issue Checklist (rapid response)</h3>
+            </div>
+          </div>
+
+          <div class="list">
+            <div class="list-item">
+              <div class="list-number">1</div>
+              <div>Verify facts (yes/no) — if unsure, say "We are looking into this" not speculation</div>
+            </div>
+            <div class="list-item">
+              <div class="list-number">2</div>
+              <div>Draft holding statement (30–60 min)</div>
+            </div>
+            <div class="list-item">
+              <div class="list-number">3</div>
+              <div>Approve with campaign lead, then post & send to media</div>
+            </div>
+            <div class="list-item">
+              <div class="list-number">4</div>
+              <div>Monitor for 24–72 hours and log key mentions/screenshots</div>
+            </div>
+            <div class="list-item">
+              <div class="list-number">5</div>
+              <div>Follow-up longer statement or live Q&A when required</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Templates Tab -->
+      <div class="tab-content" id="templates">
+        <div class="grid grid-2">
+          <div>
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">📝 Caption Templates</h2>
+                  <p class="card-subtitle">Ready-to-use social media templates</p>
+                </div>
+              </div>
+
+              <div class="code-block">
+                <div class="code-header">
+                  <span class="code-title">Instagram Caption Template</span>
+                  <button class="btn-copy" onclick="copyToClipboard('ig-template')">📋 Copy</button>
+                </div>
+                <pre id="ig-template">🔥 [Attention-grabbing hook/question]
+
+Here's what I learned about [issue/topic]:
+
+✅ [Key point 1]
+✅ [Key point 2]
+✅ [Key point 3]
+
+[Personal story or local connection]
+
+What do you think? Share your thoughts below! 👇
+
+#[YourName] #[YourConstituency] #[IssueTag]</pre>
+              </div>
+
+              <div class="code-block">
+                <div class="code-header">
+                  <span class="code-title">Facebook Post Template</span>
+                  <button class="btn-copy" onclick="copyToClipboard('fb-template')">� Copy</button>
+                </div>
+                <pre id="fb-template">Friends and neighbors,
+
+I want to address [specific issue/concern] that affects our community.
+
+[Brief explanation of the issue]
+
+Here's what I propose:
+1. [Solution/action 1]
+2. [Solution/action 2]
+3. [Solution/action 3]
+
+Your voice matters. Comment below or message me directly with your thoughts.
+
+Together, we can make a difference.
+
+[Your name]
+[Contact information]</pre>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">📄 Press Release Template</h3>
+                  <p class="card-subtitle">Professional media communication</p>
+                </div>
+              </div>
+
+              <div class="code-block">
+                <div class="code-header">
+                  <span class="code-title">Press Release Structure</span>
+                  <button class="btn-copy" onclick="copyToClipboard('press-template')">📋 Copy</button>
+                </div>
+                <pre id="press-template">FOR IMMEDIATE RELEASE
+
+[Compelling Headline - One Sentence, Active Voice]
+
+[LOCATION, Date] – [Lead paragraph with 5 W's: Who, What, When, Where, Why]
+
+[Body paragraph 1: Supporting details and context]
+
+"[Powerful quote from candidate]," said [Your Name], [Your Title/Position].
+
+[Body paragraph 2: Additional information, statistics, or background]
+
+[Body paragraph 3: Call to action or next steps]
+
+For more information, contact:
+[Your Name]
+[Phone number]
+[Email address]
+[Website]
+
+###</pre>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">🎬 Video Script Template</h3>
+                  <p class="card-subtitle">30-60 second video structure</p>
+                </div>
+              </div>
+
+              <div class="code-block">
+                <div class="code-header">
+                  <span class="code-title">Video Script Structure</span>
+                  <button class="btn-copy" onclick="copyToClipboard('video-template')">📋 Copy</button>
+                </div>
+                <pre id="video-template">HOOK (0-3 seconds):
+[Question/stat/bold statement]
+
+INTRO (3-8 seconds):
+"Hi, I'm [Name] and [brief credibility/connection]"
+
+PROBLEM (8-20 seconds):
+"Here's what's happening in our community..."
+
+SOLUTION (20-45 seconds):
+"Here's what I propose..."
+
+CALL TO ACTION (45-60 seconds):
+"Follow for updates" / "Share if you agree" / "Contact me at..."</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- Resources Tab -->
+      <div class="tab-content" id="resources">
+        <div class="grid grid-3">
+          <div>
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">📱 Essential Mobile Apps</h3>
+                  <p class="card-subtitle">Free & paid recommendations</p>
+                </div>
+              </div>
+
+              <div class="expandable">
+                <div class="expandable-header">
+                  <span>Video Editing</span>
+                  <span class="expandable-icon">▼</span>
+                </div>
+                <div class="expandable-content">
+                  <div class="list">
+                    <div class="list-item">
+                      <span>•</span>
+                      <span><strong>CapCut</strong> (FREE) — Best all-rounder, auto-captions, templates</span>
+                    </div>
+                    <div class="list-item">
+                      <span>•</span>
+                      <span><strong>InShot</strong> (FREE + in-app) — Quick edits, great for Stories</span>
+                    </div>
+                    <div class="list-item">
+                      <span>•</span>
+                      <span><strong>VN</strong> (FREE) — Advanced features, keyframing</span>
+                    </div>
+                    <div class="list-item">
+                      <span>•</span>
+                      <span><strong>KineMaster</strong> (FREE + Pro) — Multi-layer editing</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="expandable">
+                <div class="expandable-header">
+                  <span>Photo Editing</span>
+                  <span class="expandable-icon">▼</span>
+                </div>
+                <div class="expandable-content">
+                  <div class="list">
+                    <div class="list-item">
+                      <span>•</span>
+                      <span><strong>Lightroom Mobile</strong> (FREE) — Professional editing</span>
+                    </div>
+                    <div class="list-item">
+                      <span>•</span>
+                      <span><strong>Snapseed</strong> (FREE) — Google's editor</span>
+                    </div>
+                    <div class="list-item">
+                      <span>•</span>
+                      <span><strong>VSCO</strong> (FREE + Sub) — Film-style filters</span>
+                    </div>
+                    <div class="list-item">
+                      <span>•</span>
+                      <span><strong>Canva</strong> (FREE + Pro) — Edit + design</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">🔗 Online Resources</h3>
+                  <p class="card-subtitle">Helpful websites and tools</p>
+                </div>
+              </div>
+
+              <div class="list">
+                <div class="list-item">
+                  <span>🎨</span>
+                  <span><strong>Coolors.co</strong> — Color palette generator</span>
+                </div>
+                <div class="list-item">
+                  <span>📸</span>
+                  <span><strong>Unsplash.com</strong> — Free stock photos</span>
+                </div>
+                <div class="list-item">
+                  <span>🎥</span>
+                  <span><strong>Coverr.co</strong> — Free stock videos</span>
+                </div>
+                <div class="list-item">
+                  <span>🎵</span>
+                  <span><strong>Mixkit.co</strong> — Free music & sound effects</span>
+                </div>
+                <div class="list-item">
+                  <span>📊</span>
+                  <span><strong>Google Trends</strong> — Trending topics in Malaysia</span>
+                </div>
+                <div class="list-item">
+                  <span>❓</span>
+                  <span><strong>AnswerThePublic.com</strong> — Find trending questions</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">📚 Recommended Reading</h3>
+                  <p class="card-subtitle">Books and learning resources</p>
+                </div>
+              </div>
+
+              <div class="list">
+                <div class="list-item">
+                  <span>📖</span>
+                  <span>"Contagious" by Jonah Berger</span>
+                </div>
+                <div class="list-item">
+                  <span>📖</span>
+                  <span>"Jab, Jab, Jab, Right Hook" by Gary Vaynerchuk</span>
+                </div>
+                <div class="list-item">
+                  <span>📖</span>
+                  <span>"Made to Stick" by Chip & Dan Heath</span>
+                </div>
+                <div class="list-item">
+                  <span>🎥</span>
+                  <span>Think Media (YouTube channel)</span>
+                </div>
+                <div class="list-item">
+                  <span>🎥</span>
+                  <span>Ali Abdaal (YouTube channel)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">📄 Malaysian Media Contacts</h3>
+                  <p class="card-subtitle">Key outlets for press releases</p>
+                </div>
+              </div>
+
+              <div class="code-block">
+                <div class="code-header">
+                  <span class="code-title">English Language Media</span>
+                  <button class="btn-copy" onclick="copyToClipboard('media-contacts')">📋 Copy</button>
+                </div>
+                <pre id="media-contacts">The Star: news@thestar.com.my
+New Straits Times: news@nst.com.my
+Malay Mail: editorial@malaymail.com
+The Edge: editorial@theedgemalaysia.com
+Malaysiakini: newsdesk@malaysiakini.com
+Free Malaysia Today: editor@freemalaysiatoday.com
+
+Astro Awani: newsdesk@astroawani.com
+BFM 89.9: ask@bfm.my</pre>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">💡 Quick Reference Checklists</h3>
+                  <p class="card-subtitle">Daily and weekly routines</p>
+                </div>
+              </div>
+
+              <div class="code-block">
+                <div class="code-header">
+                  <span class="code-title">Daily Social Media Routine (30 min)</span>
+                  <button class="btn-copy" onclick="copyToClipboard('daily-routine')">📋 Copy</button>
+                </div>
+                <pre id="daily-routine">Morning (10 min):
+• Check notifications & respond to comments
+• Review overnight mentions/tags
+• Quick scan of news for trending topics
+
+Midday (10 min):
+• Post scheduled content OR create 1 quick post
+• Engage with 10-15 posts from your community
+• Reply to DMs
+
+Evening (10 min):
+• Check analytics — how did today's posts perform?
+• Plan tomorrow's content (draft or schedule)
+• Save 3-5 content ideas for inspiration</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Community Building Tab -->
+      <div class="tab-content" id="community">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">👥 Community Building & Engagement</h2>
+              <p class="card-subtitle">Strategies to build loyal supporters online</p>
+            </div>
+          </div>
+
+          <div class="grid grid-2">
+            <div>
+              <div class="expandable">
+                <div class="expandable-header">
+                  <span>🎯 Create Exclusive Insider Groups</span>
+                  <span class="expandable-icon">▼</span>
+                </div>
+                <div class="expandable-content">
+                  <div class="list">
+                    <div class="list-item">
+                      <span>•</span>
+                      <span>WhatsApp/Telegram group for core supporters (max 200-300 people)</span>
+                    </div>
+                    <div class="list-item">
+                      <span>•</span>
+                      <span>Share early updates, ask opinions before public announcements</span>
+                    </div>
+                    <div class="list-item">
+                      <span>•</span>
+                      <span>Makes them feel like insiders → stronger loyalty</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="expandable">
+                <div class="expandable-header">
+                  <span>👏 Recognize Top Supporters Publicly</span>
+                  <span class="expandable-icon">▼</span>
+                </div>
+                <div class="expandable-content">
+                  <div class="list">
+                    <div class="list-item">
+                      <span>•</span>
+                      <span>"Shout-out Saturday" — feature active supporters (with permission)</span>
+                    </div>
+                    <div class="list-item">
+                      <span>•</span>
+                      <span>Thank volunteers by name in posts</span>
+                    </div>
+                    <div class="list-item">
+                      <span>•</span>
+                      <span>People support harder when appreciated</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="expandable">
+                <div class="expandable-header">
+                  <span>💬 Respond to DMs Personally</span>
+                  <span class="expandable-icon">▼</span>
+                </div>
+                <div class="expandable-content">
+                  <div class="list">
+                    <div class="list-item">
+                      <span>•</span>
+                      <span>Even if it's a quick voice note or video reply</span>
+                    </div>
+                    <div class="list-item">
+                      <span>•</span>
+                      <span>Personal touch = they'll tell friends "I messaged [Name] and they actually replied!"</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="expandable">
+                <div class="expandable-header">
+                  <span>☕ Host In-Person Meetups</span>
+                  <span class="expandable-icon">▼</span>
+                </div>
+                <div class="expandable-content">
+                  <div class="list">
+                    <div class="list-item">
+                      <span>•</span>
+                      <span>Coffee with 10-15 online supporters monthly</span>
+                    </div>
+                    <div class="list-item">
+                      <span>•</span>
+                      <span>Document on social media (with permission)</span>
+                    </div>
+                    <div class="list-item">
+                      <span>•</span>
+                      <span>Online community becomes real-world community</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="expandable">
+                <div class="expandable-header">
+                  <span>🎨 Empower Supporters to Create Content</span>
+                  <span class="expandable-icon">▼</span>
+                </div>
+                <div class="expandable-content">
+                  <div class="list">
+                    <div class="list-item">
+                      <span>•</span>
+                      <span>Provide shareable graphics/templates</span>
+                    </div>
+                    <div class="list-item">
+                      <span>•</span>
+                      <span>"Download and share on your stories"</span>
+                    </div>
+                    <div class="list-item">
+                      <span>•</span>
+                      <span>Make advocacy easy for them</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="expandable">
+                <div class="expandable-header">
+                  <span>📊 Engagement Strategies</span>
+                  <span class="expandable-icon">▼</span>
+                </div>
+                <div class="expandable-content">
+                  <div class="list">
+                    <div class="list-item">
+                      <span>•</span>
+                      <span>Ask questions in posts to encourage comments</span>
+                    </div>
+                    <div class="list-item">
+                      <span>•</span>
+                      <span>Use polls and interactive features</span>
+                    </div>
+                    <div class="list-item">
+                      <span>•</span>
+                      <span>Share behind-the-scenes content</span>
+                    </div>
+                    <div class="list-item">
+                      <span>•</span>
+                      <span>Respond quickly to comments and messages</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="container">
+
+    <!-- Creator Footer -->
+    <div
+      style="text-align: center; padding: 2rem 0; color: var(--text-muted); border-top: 1px solid var(--border); margin-top: 2rem;">
+      <p style="margin: 0; font-size: 0.875rem;">
+        Prepared by <strong>Adam Aiman</strong><br>
+        Digital Campaign Toolkit
+      </p>
+    </div>
+  </div>
+
+  <button class="btn back-to-top" id="backToTop" type="button" aria-label="Back to top">
+    <span>↑ Back to top</span>
+  </button>
+
+  <script>
+    // Theme management
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+
+    // Check for saved theme preference or default to light
+    const currentTheme = localStorage.getItem('theme') || 'light';
+    document.documentElement.setAttribute('data-theme', currentTheme);
+    themeIcon.textContent = currentTheme === 'dark' ? '☀️' : '🌙';
+
+    themeToggle.addEventListener('click', () => {
+      const currentTheme = document.documentElement.getAttribute('data-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+
+      document.documentElement.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+      themeIcon.textContent = newTheme === 'dark' ? '☀️' : '🌙';
+    });
+
+    // Tab management
+    const tabs = document.querySelectorAll('.tab');
+    const tabContents = document.querySelectorAll('.tab-content');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const targetTab = tab.getAttribute('data-tab');
+
+        // Remove active class from all tabs and contents
+        tabs.forEach(t => t.classList.remove('active'));
+        tabContents.forEach(content => content.classList.remove('active'));
+
+        // Add active class to clicked tab and corresponding content
+        tab.classList.add('active');
+        document.getElementById(targetTab).classList.add('active');
+
+        // Save current tab
+        localStorage.setItem('currentTab', targetTab);
+      });
+    });
+
+    // Restore last active tab
+    const savedTab = localStorage.getItem('currentTab');
+    if (savedTab) {
+      const tabToActivate = document.querySelector(`[data-tab="${savedTab}"]`);
+      if (tabToActivate) {
+        tabs.forEach(t => t.classList.remove('active'));
+        tabContents.forEach(content => content.classList.remove('active'));
+
+        tabToActivate.classList.add('active');
+        document.getElementById(savedTab).classList.add('active');
+      }
+    }
+
+    // Expandable sections
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('.expandable-header')) {
+        const header = e.target.closest('.expandable-header');
+        const expandable = header.closest('.expandable');
+        expandable.classList.toggle('open');
+      }
+    });
+
+    // Search functionality - REMOVED
+    // const searchInput = document.getElementById('searchInput');
+
+    function performSearch(query) {
+      // Search functionality removed
+      return;
+    }
+
+
+    // Copy to clipboard functionality with mobile-friendly fallback
+    function copyToClipboard(elementId) {
+      const element = document.getElementById(elementId);
+      if (!element) return;
+
+      const text = element.textContent || element.innerText;
+
+      // Try modern clipboard API first
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showCopyFeedback('✓ Copied to clipboard');
+        }).catch(() => {
+          fallbackCopyToClipboard(text);
+        });
+      } else {
+        fallbackCopyToClipboard(text);
+      }
+    }
+
+    function fallbackCopyToClipboard(text) {
+      // Create a temporary textarea element
+      const textArea = document.createElement('textarea');
+      textArea.value = text;
+      textArea.style.position = 'fixed';
+      textArea.style.left = '-999999px';
+      textArea.style.top = '-999999px';
+      document.body.appendChild(textArea);
+      textArea.focus();
+      textArea.select();
+
+      try {
+        const successful = document.execCommand('copy');
+        if (successful) {
+          showCopyFeedback('✓ Copied to clipboard');
+        } else {
+          showCopyFeedback('Long-press to copy text');
+        }
+      } catch (err) {
+        showCopyFeedback('Long-press to copy text');
+      }
+
+      document.body.removeChild(textArea);
+    }
+
+    function showCopyFeedback(message) {
+      // Remove any existing feedback
+      const existingFeedback = document.querySelector('.copy-feedback');
+      if (existingFeedback) {
+        existingFeedback.remove();
+      }
+
+      // Create and show new feedback
+      const feedback = document.createElement('div');
+      feedback.className = 'copy-feedback';
+      feedback.textContent = message;
+      document.body.appendChild(feedback);
+
+      // Remove after animation
+      setTimeout(() => {
+        if (feedback.parentNode) {
+          feedback.parentNode.removeChild(feedback);
+        }
+      }, 2000);
+    }
+
+    // Generate 7-day plan (simplified version)
+    function generatePlan() {
+      const out = document.getElementById('plan');
+      if (!out) return;
+
+      out.innerHTML = `
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h4 class="card-title">🗓️ Your 7-Day Mobile Plan</h4>
+              <p class="card-subtitle">Example workflow to get you started</p>
+            </div>
+          </div>
+          <div class="list">
+            <div class="list-item">
+              <div class="list-number">1</div>
+              <div><strong>Day 1:</strong> Research issue, save 3 sources; draft statement (Google Docs)</div>
+            </div>
+            <div class="list-item">
+              <div class="list-number">2</div>
+              <div><strong>Day 2:</strong> Record 30s hook video + 1 photo (CapCut & Lightroom)</div>
+            </div>
+            <div class="list-item">
+              <div class="list-number">3</div>
+              <div><strong>Day 3:</strong> Post video on IG & TikTok; crosspost to FB</div>
+            </div>
+            <div class="list-item">
+              <div class="list-number">4</div>
+              <div><strong>Day 4:</strong> Send press kit to 5 local journalists + WhatsApp groups</div>
+            </div>
+            <div class="list-item">
+              <div class="list-number">5</div>
+              <div><strong>Day 5:</strong> Reply to comments, post a FAQ microvideo</div>
+            </div>
+            <div class="list-item">
+              <div class="list-number">6</div>
+              <div><strong>Day 6:</strong> Publish behind-the-scenes & map feed preview</div>
+            </div>
+            <div class="list-item">
+              <div class="list-number">7</div>
+              <div><strong>Day 7:</strong> Review analytics, prepare next-week content</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+      // Tab navigation with arrow keys
+      if (e.target.classList.contains('tab')) {
+        const currentIndex = Array.from(tabs).indexOf(e.target);
+        let nextIndex = currentIndex;
+
+        if (e.key === 'ArrowLeft' && currentIndex > 0) {
+          nextIndex = currentIndex - 1;
+        } else if (e.key === 'ArrowRight' && currentIndex < tabs.length - 1) {
+          nextIndex = currentIndex + 1;
+        }
+
+        if (nextIndex !== currentIndex) {
+          e.preventDefault();
+          tabs[nextIndex].focus();
+          tabs[nextIndex].click();
+        }
+      }
+    });
+
+    // Mobile touch improvements
+    if ('ontouchstart' in window) {
+      // Add touch class for mobile-specific styles
+      document.body.classList.add('touch-device');
+
+      // Improve tap targets on mobile
+      document.addEventListener('touchstart', (e) => {
+        if (e.target.closest('.btn, .tab, .expandable-header')) {
+          e.target.closest('.btn, .tab, .expandable-header').classList.add('touch-active');
+        }
+      });
+
+      document.addEventListener('touchend', (e) => {
+        setTimeout(() => {
+          document.querySelectorAll('.touch-active').forEach(el => {
+            el.classList.remove('touch-active');
+          });
+        }, 150);
+      });
+    }
+
+    // Initialize page
+    document.addEventListener('DOMContentLoaded', () => {
+      // Add smooth scrolling
+      document.documentElement.style.scrollBehavior = 'smooth';
+
+      buildTableOfContents();
+      initBackToTop();
+    });
+
+    // Utility function for legacy features (if needed)
+    function copyText(id) {
+      copyToClipboard(id);
+    }
+  </script>
+</body>
+
+</html>
