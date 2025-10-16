@@ -208,7 +208,7 @@
     }
     
     .workflow-box { 
-      background: linear-gradient(135deg, rgba(37, 99, 235, 0.05), rgba(255, 255, 255, 0.8)); 
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.05), rgba(37, 99, 235, 0.05)); 
       border:1px solid rgba(37, 99, 235, 0.2); 
       border-left:4px solid var(--accent); 
       padding:12px 14px; 
@@ -260,7 +260,9 @@
     
     .example-box { 
       background: var(--code-bg); 
-      color: var(--code-fg); 
+      color: var(--code-fg);
+      margin-top: 12px;
+      margin-bottom: 12px; 
       padding:12px 14px; 
       border-radius:8px; 
       font-size:.75rem; 
@@ -339,10 +341,85 @@
       text-decoration:none; 
       box-shadow: var(--shadow-lg); 
       transition: all 0.2s ease;
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
     }
     
     .top-link:hover { 
       background: var(--accent); 
+      transform: translateY(-2px);
+    }
+    
+    /* Mobile-specific optimizations */
+    @media (max-width: 768px) {
+      body {
+        margin: 12px;
+        font-size: 15px;
+        line-height: 1.6;
+      }
+      
+      .copy-btn {
+        padding: 6px 10px;
+        font-size: 12px;
+        top: 6px;
+        right: 6px;
+      }
+      
+      .example-box {
+        padding: 10px 12px;
+        font-size: 13px;
+      }
+      
+      .workflow-steps {
+        gap: 8px;
+      }
+      
+      .step {
+        padding: 10px;
+        gap: 10px;
+      }
+      
+      .step-number {
+        width: 20px;
+        height: 20px;
+        font-size: 12px;
+        flex-shrink: 0;
+      }
+      
+      .top-link {
+        bottom: 20px;
+        right: 20px;
+        padding: 12px 16px;
+        font-size: 14px;
+      }
+      
+      nav ul {
+        columns: 2 200px;
+      }
+      
+      .tags {
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+      
+      .tag {
+        font-size: 11px;
+        padding: 2px 6px;
+      }
+    }
+    
+    /* Touch-friendly button sizing for mobile */
+    @media (max-width: 768px) {
+      .btn, .copy-btn, .theme-toggle {
+        min-height: 44px; /* Apple's recommended minimum touch target size */
+        min-width: 44px;
+      }
+      
+      .copy-btn {
+        min-height: 36px;
+        min-width: 60px;
+      }
     }
     
     .btn {
@@ -618,6 +695,130 @@ Optional (RM 300+):
         </div>
       </div>
     </details>
+    
+    <details>
+      <summary>Module D — Feed Strategy & Content Planning (45–60 minutes)</summary>
+      <ul>
+        <li>Maintain visual consistency across platforms</li>
+        <li>Plan and schedule content calendars</li>
+        <li>Develop and reinforce brand identity</li>
+      </ul>
+      
+      <div class="workflow-box">
+        <strong>Workshop Breakdown:</strong>
+        <ul>
+          <li><strong>Visual Branding (15 min):</strong> Colors, fonts, Canva templates, before/after feed examples</li>
+          <li><strong>Content Calendar Lab (20 min):</strong> 7-day & 30-day templates, batching tips, evergreen vs timely balance</li>
+          <li><strong>IG Feed Mapping (15 min):</strong> Preview app demo, grid patterns, plan next 9 posts</li>
+          <li><strong>Scheduling & Automation (10 min):</strong> Later, Buffer, Meta Suite; best post times; stay authentic</li>
+        </ul>
+        
+        <strong>Deliverable:</strong>
+        <div class="example-box">
+          <button class="copy-btn" onclick="copyToClipboard('content-plan-template')">📋 Copy</button>
+          <pre id="content-plan-template">**2-Week Content Plan Template**
+
+Week 1:
+Monday: [Platform] | [Content Type] | [Topic] | [Time] | [Hashtags]
+Tuesday: [Platform] | [Content Type] | [Topic] | [Time] | [Hashtags]
+Wednesday: [Platform] | [Content Type] | [Topic] | [Time] | [Hashtags]
+Thursday: [Platform] | [Content Type] | [Topic] | [Time] | [Hashtags]
+Friday: [Platform] | [Content Type] | [Topic] | [Time] | [Hashtags]
+Saturday: [Platform] | [Content Type] | [Topic] | [Time] | [Hashtags]
+Sunday: [Platform] | [Content Type] | [Topic] | [Time] | [Hashtags]
+
+Week 2: [Repeat format]
+
+Content Types: Educational, Behind-scenes, Event announcement, Community spotlight, Personal story, Q&A, News response</pre>
+        </div>
+      </div>
+    </details>
+    
+    <details>
+      <summary>Module E — Crisis Response & Media Relations (75–90 minutes)</summary>
+      <ul>
+        <li>Handle crisis communications professionally</li>
+        <li>Respond to negative press coverage</li>
+        <li>Build relationships with journalists</li>
+        <li>Execute rapid response protocols</li>
+      </ul>
+      
+      <div class="workflow-box">
+        <strong>8-Step Crisis Response Protocol:</strong>
+        <div class="workflow-steps">
+          <div class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">Assess situation and verify facts (don't speculate)</div>
+          </div>
+          <div class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">Gather facts (team huddle, evidence review)</div>
+          </div>
+          <div class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">Draft response (use provided templates)</div>
+          </div>
+          <div class="step">
+            <div class="step-number">4</div>
+            <div class="step-content">Secure senior approval</div>
+          </div>
+          <div class="step">
+            <div class="step-number">5</div>
+            <div class="step-content">Publish across platforms + send to media list</div>
+          </div>
+          <div class="step">
+            <div class="step-number">6</div>
+            <div class="step-content">Monitor reactions and capture screenshots</div>
+          </div>
+          <div class="step">
+            <div class="step-number">7</div>
+            <div class="step-content">Follow up within 24–72 hours</div>
+          </div>
+          <div class="step">
+            <div class="step-number">8</div>
+            <div class="step-content">Debrief and document lessons learned</div>
+          </div>
+        </div>
+      </div>
+    </details>
+    
+    <details>
+      <summary>Bonus Module — Analytics & Continuous Improvement (30 minutes)</summary>
+      <ul>
+        <li>Interpret platform analytics confidently</li>
+        <li>Use data to guide content decisions</li>
+        <li>Track campaign performance effectively</li>
+      </ul>
+      
+      <div class="workflow-box">
+        <strong>Key Metrics to Track:</strong>
+        <ul>
+          <li><strong>Reach vs Impressions:</strong> How many unique people vs total views</li>
+          <li><strong>Engagement Rate:</strong> (Likes + Comments + Shares) / Reach × 100</li>
+          <li><strong>Follower Growth:</strong> Weekly/monthly percentage increase</li>
+          <li><strong>Top-Performing Content:</strong> What formats and topics work best</li>
+          <li><strong>Audience Demographics:</strong> Age, location, gender vs target voters</li>
+        </ul>
+        
+        <strong>Performance Audit Exercise:</strong>
+        <div class="example-box">
+          <button class="copy-btn" onclick="copyToClipboard('performance-audit')">📋 Copy</button>
+          <pre id="performance-audit">**30-Day Performance Review:**
+
+1. Pull last 30 days of analytics from each platform
+2. Identify top 3 and bottom 3 posts by engagement
+3. Document for each post:
+   - Posting time and day
+   - Content format (video/photo/carousel/text)
+   - Hook/first line
+   - Topic category
+   - Hashtags used
+4. Find patterns in successful content
+5. Draft action plan to replicate successes
+6. Set improvement goals for next 30 days</pre>
+        </div>
+      </div>
+    </details>
   </section>
 
   <!-- AI Workflows Section -->
@@ -637,17 +838,34 @@ Optional (RM 300+):
     <details open>
       <summary>🔍 Research & Verification with AI</summary>
       <div class="workflow-box">
-        <strong>Research Prompt Template</strong>
+        <strong>Phone Workflow</strong>
+        <ol>
+          <li>Ask AI: "Is this claim about [TOPIC] true? Provide sources."</li>
+          <li>Open two reputable sources (official/government, established media).</li>
+          <li>Reverse-image check with Google Lens/Images.</li>
+          <li>Verify publication dates and original authors.</li>
+          <li>Save evidence: screenshots + links in Google Drive/Notes.</li>
+        </ol>
+        
+        <strong>Research Prompt Templates</strong>
         <div class="example-box">
-          <button class="copy-btn" onclick="copyToClipboard('research-prompt')">📋 Copy</button>
-          <pre id="research-prompt">"Research [TOPIC/ISSUE] in [YOUR AREA/STATE]. Provide:
-1. Key facts and recent developments
-2. Main stakeholders and their positions
-3. Potential impact on [SPECIFIC DEMOGRAPHIC]
-4. 3 reliable sources I can cite
-5. Opposing viewpoints I should address
-
-Keep it concise but comprehensive."</pre>
+          <button class="copy-btn" onclick="copyToClipboard('research-prompt-1')">📋 Copy</button>
+          <pre id="research-prompt-1">"Summarise the key facts about [TOPIC]. Provide 3 credible sources and 2 lines we can use as an opening statement for social media."</pre>
+        </div>
+        
+        <div class="example-box">
+          <button class="copy-btn" onclick="copyToClipboard('research-prompt-2')">📋 Copy</button>
+          <pre id="research-prompt-2">"Fact-check this claim: [PASTE CLAIM]. Tell me if it's true, false, or misleading. Provide 2 credible sources."</pre>
+        </div>
+        
+        <div class="example-box">
+          <button class="copy-btn" onclick="copyToClipboard('research-prompt-3')">📋 Copy</button>
+          <pre id="research-prompt-3">"Create a brief summary (3 bullet points) about [ISSUE] suitable for Malaysian voters. Keep it neutral and factual."</pre>
+        </div>
+        
+        <div class="example-box">
+          <button class="copy-btn" onclick="copyToClipboard('research-prompt-4')">📋 Copy</button>
+          <pre id="research-prompt-4">"What are the main arguments for and against [POLICY]? Give me 2 points each side, with data if available."</pre>
         </div>
       </div>
     </details>
@@ -655,15 +873,29 @@ Keep it concise but comprehensive."</pre>
     <details>
       <summary>✍️ AI-Assisted Script & Caption Writing</summary>
       <div class="workflow-box">
-        <strong>Caption Generation Prompt</strong>
+        <strong>Caption Generation Prompts</strong>
         <div class="example-box">
-          <button class="copy-btn" onclick="copyToClipboard('caption-prompt')">📋 Copy</button>
-          <pre id="caption-prompt">"Write an Instagram caption (max 150 words) about [TOPIC] for a [YOUR POSITION] candidate. Include:
-- Hook in first line
-- Personal connection/story
-- Call to action
-- 3-5 relevant hashtags
-Tone: [professional/conversational/urgent]"</pre>
+          <button class="copy-btn" onclick="copyToClipboard('caption-prompt-ig')">📋 Copy</button>
+          <pre id="caption-prompt-ig">"Write an Instagram caption (max 150 words) about [TOPIC] for a political candidate. Tone: [professional/friendly/urgent]. Include: 1 hook line, 3 key points, 1 call-to-action, 5 relevant hashtags for Malaysia."</pre>
+        </div>
+        
+        <div class="example-box">
+          <button class="copy-btn" onclick="copyToClipboard('script-prompt')">📋 Copy</button>
+          <pre id="script-prompt">"Write a 30-second video script about [TOPIC] with:
+- Hook (0-5s): attention-grabbing question or statement
+- Body (5-25s): 3 short facts or points
+- CTA (25-30s): call to action
+Format for mobile teleprompter. Use simple Bahasa Malaysia or English."</pre>
+        </div>
+        
+        <div class="example-box">
+          <button class="copy-btn" onclick="copyToClipboard('rewrite-prompt')">📋 Copy</button>
+          <pre id="rewrite-prompt">"Rewrite this statement in professional, diplomatic language suitable for a press release: [PASTE YOUR DRAFT]. Keep it under 100 words."</pre>
+        </div>
+        
+        <div class="example-box">
+          <button class="copy-btn" onclick="copyToClipboard('bilingual-prompt')">📋 Copy</button>
+          <pre id="bilingual-prompt">"Write a social media post about [TOPIC] in both Bahasa Malaysia and English. Format: BM version first, then EN version. Keep each under 100 words."</pre>
         </div>
       </div>
     </details>
@@ -671,16 +903,109 @@ Tone: [professional/conversational/urgent]"</pre>
     <details>
       <summary>🎯 Hook & Engagement Optimizer</summary>
       <div class="workflow-box">
-        <strong>Engagement Improvement Prompt</strong>
+        <strong>Hook Generation Prompts</strong>
         <div class="example-box">
-          <button class="copy-btn" onclick="copyToClipboard('engagement-prompt')">📋 Copy</button>
-          <pre id="engagement-prompt">"Improve this caption for higher engagement: [PASTE CAPTION]. Add:
-1. Stronger hook (question/stat/bold statement)
-2. Emotional connection
-3. Clear call-to-action
-4. Relevant trending hashtags
+          <button class="copy-btn" onclick="copyToClipboard('hook-prompt')">📋 Copy</button>
+          <pre id="hook-prompt">"Give me 5 different hook options (first line) for a video about [TOPIC]. Use these formulas:
+1. Question
+2. Shocking statistic
+3. Personal story opening
+4. Problem-solution tease
+5. Contrarian statement
+Keep each under 10 words."</pre>
+        </div>
+        
+        <div class="example-box">
+          <button class="copy-btn" onclick="copyToClipboard('engage-prompt')">📋 Copy</button>
+          <pre id="engage-prompt">"Improve this caption for higher engagement: [PASTE CAPTION]. Add: 1 emoji, 1 question to audience, 1 specific CTA. Keep the same message but make it more engaging."</pre>
+        </div>
+        
+        <div class="example-box">
+          <button class="copy-btn" onclick="copyToClipboard('trend-prompt')">📋 Copy</button>
+          <pre id="trend-prompt">"How can I connect [MY TOPIC] to [TRENDING TOPIC] in a social media post? Give me 2 creative angles and sample captions."</pre>
+        </div>
+      </div>
+    </details>
+    
+    <details>
+      <summary>📄 Professional Statement Drafting</summary>
+      <div class="workflow-box">
+        <strong>Press Statement AI Prompt</strong>
+        <div class="example-box">
+          <button class="copy-btn" onclick="copyToClipboard('statement-ai')">📋 Copy</button>
+          <pre id="statement-ai">"Write a professional press statement about [TOPIC]. Include:
+- One-sentence headline
+- Opening with candidate name and main position
+- 3 supporting facts or arguments
+- One memorable quote
+- Call to action or next steps
+Tone: [professional/firm/compassionate]. Max 200 words."</pre>
+        </div>
+        
+        <strong>Video Script AI Prompt</strong>
+        <div class="example-box">
+          <button class="copy-btn" onclick="copyToClipboard('video-ai')">📋 Copy</button>
+          <pre id="video-ai">"Create a [30/60/90]-second video script for [PLATFORM] about [TOPIC].
+Target audience: [Malaysian voters/youth/parents/etc]
+Tone: [inspirational/factual/urgent/friendly]
+Include: Strong hook, 3 main points, clear call-to-action
+Format for mobile teleprompter reading."</pre>
+        </div>
+      </div>
+    </details>
+    
+    <details>
+      <summary>🏷️ Hashtag Strategy & Research</summary>
+      <div class="workflow-box">
+        <strong>Mix different hashtag types to balance reach and relevance</strong>
+        
+        <div class="example-box">
+          <strong>Hashtag Categories:</strong>
+          <pre><strong>1. Branded (1-2 per post):</strong>
+#[YourName] #Team[YourName] #[YourName]ForChange
 
-What angles would make this more shareable for Malaysian voters?"</pre>
+<strong>2. Location-based (2-3 per post):</strong>
+#[YourConstituency] #[YourState] #Malaysia
+#[LocalArea] #[NearbyTown]
+
+<strong>3. Issue-based (3-5 per post):</strong>
+#AffordableHousing #YouthEmployment #Education
+#Healthcare #Environment #SmallBusiness
+
+<strong>4. Trending/Broad (2-3 per post):</strong>
+#Politics #Leadership #Change #Community
+#Progress #Future #Voice #Together
+
+<strong>5. Platform-specific (1-2 per post):</strong>
+Instagram: #IGPolitics #MalaysianPolitics
+TikTok: #FYP #Politics #Malaysia #Viral
+Twitter: #MYPolitics #Election2023</pre>
+        </div>
+        
+        <div class="example-box">
+          <strong>Hashtag Formula (5-10 total):</strong>
+          <button class="copy-btn" onclick="copyToClipboard('hashtag-formula')">📋 Copy</button>
+          <pre id="hashtag-formula">#[YourName] #[YourConstituency] #[IssueTag] #Malaysia #[PlatformTag] #[TrendingTag] #[CommunityTag]
+
+Example:
+#AdamAiman #PetalingJaya #AffordableHousing #Malaysia #Politics #YouthVoice #Community</pre>
+        </div>
+        
+        <div class="example-box">
+          <strong>Research Method (5 minutes on phone):</strong>
+          <ol>
+            <li>Search your issue on the platform</li>
+            <li>Check top 5 posts — what hashtags do they use?</li>
+            <li>Look at related accounts — note their branded tags</li>
+            <li>Check trending page for relevant topics</li>
+            <li>Test 2-3 variations and track which gets more reach</li>
+          </ol>
+        </div>
+        
+        <div class="example-box">
+          <strong>AI Hashtag Research:</strong>
+          <button class="copy-btn" onclick="copyToClipboard('hashtag-ai')">📋 Copy</button>
+          <pre id="hashtag-ai">"Generate 15 relevant hashtags for a social media post about [TOPIC] targeted at Malaysian [demographic]. Mix popular and niche hashtags. Include local and national tags."</pre>
         </div>
       </div>
     </details>
@@ -716,6 +1041,77 @@ What angles would make this more shareable for Malaysian voters?"</pre>
             "Yesterday, I met [PERSON] who..."<br>
             "3 years ago, [SITUATION] changed everything..."
           </div>
+          <div class="example-box">
+            <strong>Problem → Solution:</strong><br>
+            "Many youth can't afford homes. Prices rise 10% yearly. Here's our plan..."
+          </div>
+          <div class="example-box">
+            <strong>Contrarian Statement:</strong><br>
+            "Everyone says we need more highways. I disagree. Here's why..."
+          </div>
+          <div class="example-box">
+            <strong>Challenge/Dare:</strong><br>
+            "Tell me I'm wrong: [controversial but defensible position]."
+          </div>
+        </div>
+        
+        <strong>Video Script Templates</strong>
+        
+        <div class="example-box">
+          <strong>Educational Video Script:</strong>
+          <button class="copy-btn" onclick="copyToClipboard('video-educational')">📋 Copy</button>
+          <pre id="video-educational">Hook (0–5s): "This is important because..." / "Did you know that..." / "Here's what they're not telling you..."
+
+Body (5–35s):
+• Point 1: [One clear fact]
+• Point 2: [Second fact]
+• Point 3: [Third fact]
+
+CTA (35–45s): "Follow for updates / Visit [link] / DM your questions / Share if you agree"
+
+Visual notes: Keep text on screen, add captions, maintain eye contact.</pre>
+        </div>
+        
+        <div class="example-box">
+          <strong>Problem-Solution Script:</strong>
+          <button class="copy-btn" onclick="copyToClipboard('problem-solution')">📋 Copy</button>
+          <pre id="problem-solution">Hook (0-7s): "Ramai yang hadapi masalah [PROBLEM]..." / "Many face [PROBLEM]..."
+
+Problem setup (7-20s): State issue, empathy, one example/statistic.
+Solution (20-50s): "Here's what we're doing..." — share 2-3 actions.
+CTA (50-60s): "Join us / Support this / Share your story".
+
+Tone: Empathetic → Confident → Action-oriented.</pre>
+        </div>
+        
+        <div class="example-box">
+          <strong>Statistical Hook Script:</strong>
+          <button class="copy-btn" onclick="copyToClipboard('stat-hook')">📋 Copy</button>
+          <pre id="stat-hook">Hook (0-5s): "[STAT]% of [GROUP] face [ISSUE]".
+Context (5-20s): Why it matters, who's affected.
+Position (20-35s): "That's why we're proposing..." / "Here's our plan...".
+CTA (35-45s): "Learn more / Comment below".
+Visual cue: show statistic or chart.</pre>
+        </div>
+        
+        <div class="example-box">
+          <strong>Behind-the-Scenes Script:</strong>
+          <button class="copy-btn" onclick="copyToClipboard('bts-script')">📋 Copy</button>
+          <pre id="bts-script">Hook (0-5s): "Today I met [PERSON/VISITED PLACE]..."
+Story (5-60s): What you saw, why it moved you, what it taught you.
+Mission link (60-80s): "This is why I'm fighting for [CAUSE]..."
+CTA (80-90s): "Join our movement / Share your story".
+Tone: Personal, authentic, vulnerable.</pre>
+        </div>
+        
+        <div class="example-box">
+          <strong>Rebuttal/Response Script:</strong>
+          <button class="copy-btn" onclick="copyToClipboard('rebuttal-script')">📋 Copy</button>
+          <pre id="rebuttal-script">Hook (0-5s): "I've seen the reports about [TOPIC]. Here's the truth..."
+Acknowledge (5-15s): "Yes, [concern]..."
+Correct (15-45s): "But here are the facts: • Fact 1 • Fact 2 • Fact 3"
+Position (45-60s): "We stand for [position]. Here's our record: [evidence]".
+Tone: Calm, factual, confident.</pre>
         </div>
       </div>
     </details>
@@ -723,39 +1119,158 @@ What angles would make this more shareable for Malaysian voters?"</pre>
     <details>
       <summary>Caption Templates by Platform</summary>
       <div class="workflow-box">
-        <strong>Instagram Caption Structure</strong>
+        <strong>Instagram Templates</strong>
+        
         <div class="example-box">
-          <button class="copy-btn" onclick="copyToClipboard('ig-template')">📋 Copy</button>
-          <pre id="ig-template">[HOOK - Question or bold statement]
+          <strong>Instagram Explainer Post:</strong>
+          <button class="copy-btn" onclick="copyToClipboard('ig-explainer')">📋 Copy</button>
+          <pre id="ig-explainer">🔍 [Hook question or statement]
 
-[CONTEXT - 2-3 sentences explaining the issue]
+Here's what you need to know:
+✅ [Point 1]
+✅ [Point 2]
+✅ [Point 3]
 
-[PERSONAL CONNECTION - Why this matters to you/your experience]
+💬 What's your take? Drop a comment.
 
-[CALL TO ACTION - What you want people to do]
+[Call-to-action: Link in bio / Swipe for more / Save this post]
 
-#[YourName] #[Constituency] #[Issue] #[Platform]</pre>
+#[BrandedHashtag] #[LocalTag] #[IssueTag] #[Trending] #Malaysia</pre>
+        </div>
+        
+        <div class="example-box">
+          <strong>Instagram Story Post:</strong>
+          <button class="copy-btn" onclick="copyToClipboard('ig-story')">📋 Copy</button>
+          <pre id="ig-story">Today [personal moment/meeting].
+
+[2-3 sentences describing what happened]
+
+This reminded me why [connection to your mission].
+
+[Your commitment/promise in one sentence]
+
+Tag someone who needs to see this 👇
+
+#[Hashtags]</pre>
+        </div>
+        
+        <div class="example-box">
+          <strong>Instagram Announcement:</strong>
+          <button class="copy-btn" onclick="copyToClipboard('ig-announce')">📋 Copy</button>
+          <pre id="ig-announce">📢 [HEADLINE IN CAPS]
+
+[One-sentence summary]
+
+📍 [Key detail: date/time/location/action]
+
+[Why this matters - one sentence]
+
+🔗 [Where to get more info]
+
+Share this story ↗️
+
+#[Hashtags]</pre>
+        </div>
+        
+        <div class="example-box">
+          <strong>Instagram Carousel:</strong>
+          <button class="copy-btn" onclick="copyToClipboard('ig-carousel')">📋 Copy</button>
+          <pre id="ig-carousel">[Hook: Save this for later →]
+
+Swipe to learn about [TOPIC]:
+
+→ Slide 1: The problem
+→ Slide 2-4: Key facts/stats
+→ Slide 5: Our solution
+→ Slide 6: How to get involved
+
+Which slide surprised you? Comment the number!
+
+#[Hashtags]</pre>
         </div>
       </div>
       
       <div class="workflow-box">
-        <strong>Facebook Post Structure</strong>
+        <strong>TikTok & Reels Templates</strong>
+        
         <div class="example-box">
-          <button class="copy-btn" onclick="copyToClipboard('fb-template')">📋 Copy</button>
-          <pre id="fb-template">Friends and neighbors,
+          <strong>TikTok Fact Check:</strong>
+          <button class="copy-btn" onclick="copyToClipboard('tt-fact')">📋 Copy</button>
+          <pre id="tt-fact">POV: You just found out [surprising fact] 😱
 
-[Opening - Direct address to community]
+[One-line context]
 
-[Issue explanation - What's happening and why it matters]
+Follow for more truth bombs 💣
 
-Here's what I propose:
-1. [Solution point 1]
-2. [Solution point 2]
-3. [Solution point 3]
+#[Trend] #[Issue] #Malaysia #FYP</pre>
+        </div>
+        
+        <div class="example-box">
+          <strong>TikTok Trend:</strong>
+          <button class="copy-btn" onclick="copyToClipboard('tt-trend')">📋 Copy</button>
+          <pre id="tt-trend">[Trending audio/format] but make it about [your issue]
 
-[Call to action - Comments, shares, contact]
+[Funny/clever connection]
 
-[Your name and contact info]</pre>
+Part 2? Drop a 🔥 below
+
+#[TrendingSound] #[YourTopic] #Malaysia</pre>
+        </div>
+      </div>
+      
+      <div class="workflow-box">
+        <strong>Facebook & X (Twitter) Templates</strong>
+        
+        <div class="example-box">
+          <strong>Facebook Community Post:</strong>
+          <button class="copy-btn" onclick="copyToClipboard('fb-community')">📋 Copy</button>
+          <pre id="fb-community">[Personal greeting - Good morning/evening everyone]
+
+[2-3 paragraph story or update with details]
+
+[What this means for the community]
+
+[Question to audience or call-to-action]
+
+[LINK if needed]
+
+Thank you for your continued support.
+
+[Name]</pre>
+        </div>
+        
+        <div class="example-box">
+          <strong>X/Twitter Thread:</strong>
+          <button class="copy-btn" onclick="copyToClipboard('x-thread')">📋 Copy</button>
+          <pre id="x-thread">🧵 Thread: Everything you need to know about [TOPIC]
+
+[Hook statement]
+
+Let's break it down 👇
+
+1/ [First point]</pre>
+        </div>
+        
+        <div class="example-box">
+          <strong>X/Twitter Quick Response:</strong>
+          <button class="copy-btn" onclick="copyToClipboard('x-quick')">📋 Copy</button>
+          <pre id="x-quick">[Hot take or news reaction in one sentence]
+
+Here's why this matters: [2-3 sentences]
+
+[Question or CTA]</pre>
+        </div>
+      </div>
+      
+      <div class="workflow-box">
+        <strong>AI Caption Generator</strong>
+        <div class="example-box">
+          <button class="copy-btn" onclick="copyToClipboard('caption-gen')">📋 Copy</button>
+          <pre id="caption-gen">"Write a [Instagram/TikTok/Facebook/Twitter] caption about [TOPIC] for [TARGET AUDIENCE].
+Style: [professional/casual/inspiring/urgent]
+Length: [short/medium/long]
+Include: [emojis/hashtags/question/CTA]
+Language: [Bahasa Malaysia/English/Both]"</pre>
         </div>
       </div>
     </details>
@@ -829,6 +1344,345 @@ Here's what I propose:
 
 <strong>YouTube Shorts:</strong>
 • Video: 15-60s, 1080 x 1920px (9:16), 30/60fps</pre>
+        </div>
+      </div>
+    </details>
+    
+    <details>
+      <summary>📱 Instagram Feed Mapping & Visual Brand Strategy</summary>
+      <div class="workflow-box">
+        <strong>Visual Strategy Fundamentals</strong>
+        
+        <div class="example-box">
+          <strong>Color Palette Selection:</strong>
+          <pre>Pick 3 main colors that represent your brand:
+
+<strong>Example 1:</strong> Navy blue (trust) + White (clean) + Gold (excellence)
+<strong>Example 2:</strong> Green (growth) + Cream (warm) + Black (bold)
+<strong>Example 3:</strong> Maroon (authority) + Grey (professional) + Blue (stability)
+
+Use tools: Coolors.co or Canva color palette generator</pre>
+        </div>
+        
+        <div class="example-box">
+          <strong>Filter/Preset Consistency:</strong>
+          <pre>Apply same filter/preset to all photos:
+• Lightroom Mobile: Create custom preset, save, apply to all
+• Instagram: Use same filter (Valencia, Juno, Ludwig)  
+• Maintain same brightness & saturation levels
+• Test on different photo types before committing</pre>
+        </div>
+        
+        <div class="example-box">
+          <strong>Content Mix Formula (Rule of Thirds):</strong>
+          <pre>Plan your content ratio:
+• 1/3 Personal/Behind-scenes (build connection)
+• 1/3 Educational/Issue-based (provide value)
+• 1/3 Call-to-action/Events (drive engagement)
+
+<strong>Visual Types to Alternate:</strong>
+Don't post 3 videos or 3 graphics in a row
+Pattern example: Photo → Video → Carousel → Quote → Photo</pre>
+        </div>
+      </div>
+      
+      <div class="workflow-box">
+        <strong>9-Grid Planning Strategy</strong>
+        
+        <div class="example-box">
+          <strong>Grid Pattern Examples:</strong>
+          <button class="copy-btn" onclick="copyToClipboard('grid-patterns')">📋 Copy</button>
+          <pre id="grid-patterns">**Checkerboard Pattern:**
+Photo | Graphic | Photo
+Graphic | Photo | Graphic  
+Photo | Graphic | Photo
+
+**Row Theme Pattern:**
+Personal | Personal | Personal
+Issue | Issue | Issue
+Event | Event | Event
+
+**Diagonal Pattern:**
+Photo | Graphic | Video
+Graphic | Video | Photo
+Video | Photo | Graphic
+
+**Column Pattern:**
+Personal | Issue | Event
+Personal | Issue | Event
+Personal | Issue | Event</pre>
+        </div>
+        
+        <div class="example-box">
+          <strong>Step-by-Step Grid Planning:</strong>
+          <ol>
+            <li>Download Preview app or Planoly</li>
+            <li>Import your next 9-15 posts (photos/videos)</li>
+            <li>Drag to rearrange until visually balanced</li>
+            <li>Check: Do colors alternate? Any 3 darks in a row?</li>
+            <li>Apply your preset/filter to all</li>
+            <li>Export and schedule or save post order</li>
+          </ol>
+        </div>
+        
+        <div class="example-box">
+          <strong>AI Grid Planning Assistant:</strong>
+          <button class="copy-btn" onclick="copyToClipboard('grid-ai')">📋 Copy</button>
+          <pre id="grid-ai">"I have these 9 posts ready for Instagram:
+1. [Type: photo/video/graphic] - [Topic]
+2. [Type] - [Topic]
+3. [Type] - [Topic]
+4. [Type] - [Topic]
+5. [Type] - [Topic]
+6. [Type] - [Topic]
+7. [Type] - [Topic]  
+8. [Type] - [Topic]
+9. [Type] - [Topic]
+
+Suggest the best order to arrange them in a 3x3 grid for:
+- Visual variety
+- Color balance  
+- Content mix (personal/educational/CTA)
+- Engagement flow
+
+Explain why you chose this arrangement."</pre>
+        </div>
+      </div>
+      
+      <div class="workflow-box">
+        <strong>Brand Consistency Guidelines</strong>
+        
+        <div class="example-box">
+          <strong>Typography Rules:</strong>
+          <pre>• Same font family across all posts (max 2 fonts)
+• Text readable on mobile: minimum 60pt size
+• Consistent placement: always top-third or bottom-third
+• Use Canva or Over for consistent text overlays</pre>
+        </div>
+        
+        <div class="example-box">
+          <strong>Crop & Format Consistency:</strong>
+          <pre>Choose one approach and stick to it:
+• Square (1:1), Portrait (4:5), or intentional mix
+• If using borders, keep same width
+• Face direction: Alternate left/right for visual balance
+• Use grid planners: Preview app, Planoly, Later, Unum</pre>
+        </div>
+        
+        <div class="example-box">
+          <strong>Logo/Watermark Strategy:</strong>
+          <pre>• Create simple, small logo in corner
+• Consistent placement (bottom right recommended)
+• 70-80% opacity so it doesn't distract
+• Use for important announcements/quotes
+• Skip for casual/personal posts</pre>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- Bilingual Content Section -->
+  <section class="section" id="bilingual">
+    <h2><a class="anchor" href="#bilingual">Bilingual Content Examples</a></h2>
+    <div class="section-sub">Ready-to-use templates in Bahasa Malaysia and English</div>
+    <div class="tags">
+      <span class="tag">Templates</span>
+      <span class="tag">Bahasa Malaysia</span>
+      <span class="tag">English</span>
+    </div>
+    
+    <details open>
+      <summary>Social Media Post Examples</summary>
+      <div class="workflow-box">
+        <strong>Community Issue Posts</strong>
+        
+        <div class="example-box">
+          <strong>Bahasa Malaysia:</strong>
+          <button class="copy-btn" onclick="copyToClipboard('bm-community')">📋 Copy</button>
+          <pre id="bm-community">Hari ini saya melawat [Kawasan] dan melihat sendiri masalah [Isu]. 
+
+Penduduk tempatan berkata:
+✅ [Masalah 1]
+✅ [Masalah 2] 
+✅ [Masalah 3]
+
+Kita perlu bertindak SEKARANG.
+
+[Penyelesaian/Komitmen dalam 1 ayat]
+
+#[NamaAnda] #[Kawasan] #[Isu] #Malaysia #Perubahan</pre>
+        </div>
+        
+        <div class="example-box">
+          <strong>English:</strong>
+          <button class="copy-btn" onclick="copyToClipboard('en-community')">📋 Copy</button>
+          <pre id="en-community">Today I visited [Area] and saw firsthand the [Issue] affecting our community.
+
+Local residents told me:
+✅ [Problem 1]
+✅ [Problem 2]
+✅ [Problem 3]
+
+We need to act NOW.
+
+[Solution/Commitment in 1 sentence]
+
+#[YourName] #[Area] #[Issue] #Malaysia #Change</pre>
+        </div>
+        
+        <div class="example-box">
+          <strong>Policy Announcement - Bahasa Malaysia:</strong>
+          <button class="copy-btn" onclick="copyToClipboard('bm-policy')">📋 Copy</button>
+          <pre id="bm-policy">PENGUMUMAN: [Nama Dasar/Inisiatif]
+
+Setelah berbincang dengan rakyat [Kawasan], kami cadangkan:
+
+🎯 [Objektif utama]
+📋 [Langkah 1]
+📋 [Langkah 2]
+📋 [Langkah 3]
+
+"[Sebut nama kumpulan] berhak mendapat [manfaat]. Ini komitmen kita."
+
+Apa pendapat anda? 👇
+
+#[Hashtag] #[Kawasan] #[Isu] #Malaysia</pre>
+        </div>
+        
+        <div class="example-box">
+          <strong>Policy Announcement - English:</strong>
+          <button class="copy-btn" onclick="copyToClipboard('en-policy')">📋 Copy</button>
+          <pre id="en-policy">ANNOUNCEMENT: [Policy Name/Initiative]
+
+After speaking with [Area] residents, we're proposing:
+
+🎯 [Main objective]
+📋 [Step 1]
+📋 [Step 2]  
+📋 [Step 3]
+
+"[Group] deserves [benefit]. This is our commitment."
+
+What do you think? 👇
+
+#[Hashtag] #[Area] #[Issue] #Malaysia</pre>
+        </div>
+      </div>
+    </details>
+    
+    <details>
+      <summary>Video Script Templates (Bilingual)</summary>
+      <div class="workflow-box">
+        <strong>30-Second Educational Script</strong>
+        
+        <div class="example-box">
+          <strong>Bahasa Malaysia Version:</strong>
+          <button class="copy-btn" onclick="copyToClipboard('bm-script')">📋 Copy</button>
+          <pre id="bm-script">Hook (0-5s): "Tahukah anda [fakta mengejutkan]?"
+
+Badan (5-25s):
+• Perkara 1: [Fakta ringkas]
+• Perkara 2: [Fakta kedua]  
+• Perkara 3: [Fakta ketiga]
+
+CTA (25-30s): "Follow untuk kemas kini / Komen pendapat anda / Share jika setuju"
+
+Nota visual: Simpan teks di skrin, guna sari kata, pandang kamera.</pre>
+        </div>
+        
+        <div class="example-box">
+          <strong>English Version:</strong>
+          <button class="copy-btn" onclick="copyToClipboard('en-script')">📋 Copy</button>
+          <pre id="en-script">Hook (0-5s): "Did you know [surprising fact]?"
+
+Body (5-25s):
+• Point 1: [Brief fact]
+• Point 2: [Second fact]
+• Point 3: [Third fact]
+
+CTA (25-30s): "Follow for updates / Comment your thoughts / Share if you agree"
+
+Visual notes: Keep text on screen, use captions, maintain eye contact.</pre>
+        </div>
+      </div>
+    </details>
+    
+    <details>
+      <summary>Statement Templates (Bilingual)</summary>
+      <div class="workflow-box">
+        <strong>Press Statement Templates</strong>
+        
+        <div class="example-box">
+          <strong>Bahasa Malaysia Press Statement:</strong>
+          <button class="copy-btn" onclick="copyToClipboard('bm-statement')">📋 Copy</button>
+          <pre id="bm-statement">[TARIKH]
+Untuk Siaran Segera
+
+[Tajuk — satu ayat ringkas]
+
+[Bandar] — [Nama Calon] hari ini mengumumkan [kedudukan/tindakan] berkaitan [isu].
+
+"[Petikan utama — 1-2 ayat yang mudah diingat]," kata [Nama].
+
+[Paragraf latar belakang dengan fakta sokongan]
+
+[Paragraf kedua dengan tindakan/komitmen khusus]
+
+"[Petikan kedua — lebih peribadi dan menginspirasikan]"
+
+[Maklumat hubungan]
+Hubungi: [Nama] — [Telefon/Email]
+
+###</pre>
+        </div>
+        
+        <div class="example-box">
+          <strong>English Press Statement:</strong>
+          <button class="copy-btn" onclick="copyToClipboard('en-statement')">📋 Copy</button>
+          <pre id="en-statement">[DATE]
+For Immediate Release
+
+[Headline — one brief sentence]
+
+[City] — [Candidate Name] today announced [position/action] regarding [issue].
+
+"[Main quote — 1-2 memorable sentences]," said [Name].
+
+[Background paragraph with supporting facts]
+
+[Second paragraph with specific actions/commitments]
+
+"[Second quote — more personal and inspiring]"
+
+[Contact information]
+Contact: [Name] — [Phone/Email]
+
+###</pre>
+        </div>
+      </div>
+    </details>
+    
+    <details>
+      <summary>AI Bilingual Prompts</summary>
+      <div class="workflow-box">
+        <strong>Bilingual Content Generation</strong>
+        
+        <div class="example-box">
+          <strong>Dual Language Post Generator:</strong>
+          <button class="copy-btn" onclick="copyToClipboard('bilingual-ai')">📋 Copy</button>
+          <pre id="bilingual-ai">"Write a social media post about [TOPIC] in both Bahasa Malaysia and English. Format: BM version first, then EN version. Keep each under 100 words. Style: [professional/casual/urgent]. Include relevant hashtags for both languages."</pre>
+        </div>
+        
+        <div class="example-box">
+          <strong>Translation & Adaptation:</strong>
+          <button class="copy-btn" onclick="copyToClipboard('translate-adapt')">📋 Copy</button>
+          <pre id="translate-adapt">"Translate this statement to [Bahasa Malaysia/English] and adapt it for Malaysian [social media/press release] style. Keep the main message but adjust tone and cultural references as needed: [PASTE CONTENT]"</pre>
+        </div>
+        
+        <div class="example-box">
+          <strong>Code-Switching Content:</strong>
+          <button class="copy-btn" onclick="copyToClipboard('code-switch')">📋 Copy</button>
+          <pre id="code-switch">"Write a social media caption that naturally mixes Bahasa Malaysia and English (code-switching) about [TOPIC]. Make it sound authentic to Malaysian social media style. Target: [young voters/general public/professionals]."</pre>
         </div>
       </div>
     </details>
@@ -1081,6 +1935,278 @@ Questions? Contact me directly at [phone/email].
 [Title/Position]</pre>
       </div>
     </details>
+    
+    <details>
+      <summary>Comprehensive Press & Communication Templates</summary>
+      <div class="workflow-box">
+        <strong>Advanced Press Templates</strong>
+        
+        <div class="example-box">
+          <strong>Policy Announcement Press Release:</strong>
+          <button class="copy-btn" onclick="copyToClipboard('policy-press')">📋 Copy</button>
+          <pre id="policy-press">FOR IMMEDIATE RELEASE
+
+[Your Name] Announces [Policy Name] to Address [Community Issue]
+
+[CITY, Date] — [Your Name], candidate for [Position] in [Area], today unveiled [Policy Name], a comprehensive plan to tackle [specific issue] affecting local residents.
+
+"[Community Group] deserves [specific benefit]," said [Your Name]. "[One-sentence summary of what your policy will do]."
+
+The plan includes:
+• [Specific action 1 with timeline]
+• [Specific action 2 with budget/resources]
+• [Specific action 3 with measurable outcome]
+
+[Supporting statistic or local context paragraph]
+
+"[Personal story or connection to the issue]," added [Your Name].
+
+The policy was developed after [consultation process - town halls, surveys, meetings with stakeholders].
+
+Implementation would begin [timeframe] pending [any requirements - budget approval, legislative process, etc.].
+
+For full policy details: [website link]
+
+Contact: [Name, Phone, Email]
+
+###</pre>
+        </div>
+        
+        <div class="example-box">
+          <strong>Crisis Response Press Statement:</strong>
+          <button class="copy-btn" onclick="copyToClipboard('crisis-press')">📋 Copy</button>
+          <pre id="crisis-press">**Statement from [Your Name] on [Issue/Incident]**
+[Date & Time]
+
+I am aware of [describe situation/allegations/incident].
+
+**The Facts:**
+1. [Verified fact 1]
+2. [Verified fact 2]
+3. [Verified fact 3]
+
+**My Response:**
+[What you are doing about it immediately]
+
+**Accountability:**
+[If you made an error, own it clearly]
+[If it's a misunderstanding, clarify calmly]
+
+**Next Steps:**
+[Concrete actions you will take]
+
+I remain committed to [core value/mission statement].
+
+I will provide updates as more information becomes available.
+
+For immediate inquiries: [Contact Information]
+
+[Your Name]
+[Title/Position]</pre>
+        </div>
+        
+        <div class="example-box">
+          <strong>Event Announcement Template:</strong>
+          <button class="copy-btn" onclick="copyToClipboard('event-press')">📋 Copy</button>
+          <pre id="event-press">FOR IMMEDIATE RELEASE
+
+[Your Name] to Host [Event Type] on [Issue] 
+Public invited to [venue] on [date]
+
+[CITY, Date] — [Your Name], candidate for [Position], will host a [town hall/forum/listening session] to discuss [specific issues] with [area] residents.
+
+**Event Details:**
+• What: [Event type and purpose]
+• When: [Day, Date, Time]
+• Where: [Venue name and address]
+• Who: Open to all [area] residents
+• Free admission/Light refreshments provided
+
+"I want to hear directly from residents about [issue]," said [Your Name]. "[Why this event matters - one sentence]."
+
+Topics will include:
+• [Topic 1]
+• [Topic 2]
+• [Topic 3]
+
+The event will feature [format - open mic, Q&A, small group discussions, presentations].
+
+"[Quote about accessibility/inclusivity]," added [Your Name].
+
+Attendees are encouraged to [bring questions/share stories/bring documentation].
+
+For accessibility accommodations or questions: [Contact]
+
+RSVP (optional): [Link/phone/email]
+
+###</pre>
+        </div>
+        
+        <div class="example-box">
+          <strong>Endorsement Announcement:</strong>
+          <button class="copy-btn" onclick="copyToClipboard('endorsement-press')">📋 Copy</button>
+          <pre id="endorsement-press">FOR IMMEDIATE RELEASE
+
+[Organization/Notable Person] Endorses [Your Name] for [Position]
+
+[CITY, Date] — [Organization Name/Notable Person], [their credentials/role], today endorsed [Your Name]'s candidacy for [Position], citing [key reasons].
+
+"[Quote from endorser explaining why they support you]," said [Endorser Name], [their title].
+
+[Your Name] expressed gratitude for the endorsement: "[Your response - humility and what this means to you]."
+
+[Organization Name] represents [description of who they represent/their membership/their influence].
+
+"[Your quote about shared values/goals with the endorser]," said [Your Name].
+
+This endorsement adds to support from [list 2-3 other endorsements if you have them, or community leaders who support you].
+
+[Brief paragraph about your platform/what you stand for]
+
+[Your Name] [background sentence - occupation, experience, community involvement].
+
+For more information about [Your Name]'s campaign: [website]
+
+Contact: [Campaign contact information]
+
+###</pre>
+        </div>
+      </div>
+    </details>
+    
+    <details>
+      <summary>Media Pitch Templates</summary>
+      <div class="workflow-box">
+        <strong>Story Pitch Templates</strong>
+        
+        <div class="example-box">
+          <strong>News Angle Pitch:</strong>
+          <button class="copy-btn" onclick="copyToClipboard('news-pitch')">📋 Copy</button>
+          <pre id="news-pitch">Subject: Story Idea: [Attention-grabbing headline]
+
+Hi [Name],
+
+Quick pitch for your [section/beat]:
+
+**The Story:** [One-sentence summary of what's happening]
+
+**Why Now:** [Timeliness factor — event date, recent development, trending topic]
+
+**Impact:** [How many people affected, specific numbers if available]
+
+**Angle:** [Unique perspective or hook — why YOUR story is different]
+
+**Available:**
+• Interviews with [who]
+• Photos/video of [what]
+• Data/documents: [what you can provide]
+
+Press release attached. I'm available [days/times] for interview.
+
+Happy to discuss further. Best way to reach me: [phone/WhatsApp]
+
+Thanks,
+[Name]</pre>
+        </div>
+        
+        <div class="example-box">
+          <strong>Follow-up Pitch Template:</strong>
+          <button class="copy-btn" onclick="copyToClipboard('followup-pitch')">📋 Copy</button>
+          <pre id="followup-pitch">Subject: Quick follow-up — [Original story idea]
+
+Hi [Name],
+
+Just checking if you received my story pitch about [topic] yesterday?
+
+Quick recap:
+• [Key point 1]
+• [Key point 2]  
+• [Why timely/newsworthy]
+
+No pressure at all — I know you're swamped. If it's not a fit, totally understand.
+
+If you're interested, I'm free for a 5-minute call [specific times].
+
+Thanks!
+[Your name]</pre>
+        </div>
+      </div>
+    </details>
+    
+    <details>
+      <summary>Crisis Communication Responses</summary>
+      <div class="workflow-box">
+        <strong>Response Templates by Situation</strong>
+        
+        <div class="example-box">
+          <strong>Factual Error Response:</strong>
+          <button class="copy-btn" onclick="copyToClipboard('error-response')">📋 Copy</button>
+          <pre id="error-response">Subject: Correction Request — [Article Headline]
+
+Dear [Editor Name / Journalist Name],
+
+Thank you for covering [topic] in your article "[headline]" published [date].
+
+However, we must respectfully correct several factual errors:
+
+**Error 1:** The article states "[quote from article]"
+**Fact:** [Correct information with source/evidence]
+
+**Error 2:** [If multiple errors, repeat format]
+
+We've attached [supporting documents/photos/data] for verification.
+
+We appreciate objective reporting and request a correction be published. We're happy to provide additional information or an on-the-record statement.
+
+Please confirm receipt.
+
+Respectfully,
+[Name]
+[Title]
+[Contact]</pre>
+        </div>
+        
+        <div class="example-box">
+          <strong>Misrepresentation Response:</strong>
+          <button class="copy-btn" onclick="copyToClipboard('misrep-response')">📋 Copy</button>
+          <pre id="misrep-response">Subject: Additional Context — [Article Topic]
+
+Dear [Journalist Name],
+
+I read your article "[headline]" and wanted to provide important context that may have been missed.
+
+**The Situation:** [Brief, factual description of what actually happened]
+
+**Key Context:** [2-3 important details that change the narrative]
+
+**Our Position:** [Your clear stance/what you actually support]
+
+I understand space constraints can limit context, but this additional information significantly impacts how readers understand the issue.
+
+Would you consider a follow-up piece or online clarification? I'm happy to provide:
+• Supporting documents
+• Expert sources
+• Additional interviews
+
+Available for discussion: [phone/email/WhatsApp]
+
+Respectfully,
+[Name]</pre>
+        </div>
+        
+        <div class="example-box">
+          <strong>Crisis Communication AI Generator:</strong>
+          <button class="copy-btn" onclick="copyToClipboard('crisis-ai')">📋 Copy</button>
+          <pre id="crisis-ai">"I need to respond to a news article that [describes the situation/claims made]. The factual errors/misrepresentations are: [list them]. Help me write a professional response that:
+1. Stays calm and factual
+2. Corrects specific errors with evidence
+3. Provides important context
+4. Offers to cooperate with journalist
+5. Maintains credibility
+Keep it under 300 words."</pre>
+        </div>
+      </div>
+    </details>
   </section>
 
   <!-- Resources Section -->
@@ -1166,6 +2292,166 @@ BFM 89.9: ask@bfm.my | @BFMradio</pre>
     </details>
   </section>
 
+  </section>
+
+  <!-- Engagement Boosting Section -->
+  <section class="section" id="engagement">
+    <h2><a class="anchor" href="#engagement">Engagement Boosting & Creative Content Ideas</a></h2>
+    <div class="section-sub">Proven strategies to increase reach, engagement, and community building</div>
+    <div class="tags">
+      <span class="tag success">Growth</span>
+      <span class="tag">Creative</span>
+      <span class="tag">Community</span>
+    </div>
+    
+    <details open>
+      <summary>Proven Content Formats That Drive Engagement</summary>
+      <div class="workflow-box">
+        <strong>High-Engagement Content Types</strong>
+        <ul>
+          <li><strong>Micro Q&A Series:</strong> 30-45s videos answering one voter question each. Format: "[Name] asks: [Question]" on-screen → Your answer → "Send your questions via DM"</li>
+          <li><strong>Behind-The-Scenes (BTS) Content:</strong> Morning routine, prep for events, travel to meetings. Shows authenticity — "I'm human like you"</li>
+          <li><strong>"Day in the Life" Stories:</strong> Instagram Stories series showing real campaign work</li>
+          <li><strong>Quick Fact-Checks:</strong> "Did you know [MYTH] is actually false? Here's what really happened..."</li>
+          <li><strong>Community Spotlights:</strong> Feature local heroes, businesses, or voter stories weekly</li>
+          <li><strong>"This Week in [Area]" Roundups:</strong> 5-7 quick updates about local developments</li>
+          <li><strong>Comparison Posts:</strong> "Then vs Now" showing progress or policy differences</li>
+          <li><strong>Educational Carousels:</strong> Multi-slide explainers breaking down complex issues</li>
+        </ul>
+        
+        <strong>AI Content Generator:</strong>
+        <div class="example-box">
+          <button class="copy-btn" onclick="copyToClipboard('content-ideas-prompt')">📋 Copy</button>
+          <pre id="content-ideas-prompt">"Generate 10 engaging social media content ideas for a [YOUR POSITION] candidate in [YOUR AREA]. Include:
+- Content format (video/photo/carousel/graphic)
+- Hook/headline
+- Key message
+- Call-to-action
+Make them engaging and shareable for Malaysian voters."</pre>
+        </div>
+      </div>
+    </details>
+    
+    <details>
+      <summary>Optimal Posting Times & Frequency</summary>
+      <div class="workflow-box">
+        <strong>Malaysian Social Media Peak Times</strong>
+        <div class="example-box">
+          <pre><strong>General Peak Times:</strong>
+7:00-9:00am — Morning commute, checking phones
+12:00-1:00pm — Lunch break scrolling
+6:00-9:00pm — After work, peak engagement time
+
+<strong>Weekends:</strong>
+10:00am-12:00pm — Late morning browsing
+7:00-10:00pm — Evening leisure time
+
+<strong>Platform-Specific:</strong>
+• Instagram: 12pm-1pm, 7pm-9pm daily
+• Facebook: 1pm-3pm weekdays, 12pm-1pm weekends
+• TikTok: 6pm-10pm (youth audience active late)
+• X/Twitter: 8am-10am, 12pm, 5pm-6pm (news cycle times)
+• LinkedIn: 7:30am-8:30am, 12pm, 5pm-6pm weekdays
+
+<em>Note: Check YOUR audience insights — every demographic differs!</em></pre>
+        </div>
+        
+        <strong>Posting Frequency Guide</strong>
+        <ul>
+          <li><strong>Instagram Feed:</strong> 3-5 posts/week (don't overpost)</li>
+          <li><strong>Instagram Reels:</strong> 4-7/week (algorithm favors Reels)</li>
+          <li><strong>Instagram Stories:</strong> 5-10/day (they disappear, so post more)</li>
+          <li><strong>Facebook:</strong> 1-2 posts/day</li>
+          <li><strong>TikTok:</strong> 1-3/day (volume platform)</li>
+          <li><strong>X/Twitter:</strong> 3-5 tweets/day (fast-moving feed)</li>
+          <li><strong>WhatsApp/Telegram Groups:</strong> 1-2 messages/day max</li>
+        </ul>
+        
+        <strong>Weekly Content Calendar Formula</strong>
+        <div class="example-box">
+          <button class="copy-btn" onclick="copyToClipboard('weekly-calendar')">📋 Copy</button>
+          <pre id="weekly-calendar">Monday: Motivational/Week preview
+Tuesday: Educational (issue explainer)
+Wednesday: Community spotlight/testimonial
+Thursday: Behind-the-scenes / personal
+Friday: Event announcement / CTA
+Saturday: Engagement post (poll, question)
+Sunday: Reflection / weekly recap
+
+Adjust based on your events & news cycle!</pre>
+        </div>
+      </div>
+    </details>
+    
+    <details>
+      <summary>Building a Community (Not Just Followers)</summary>
+      <div class="workflow-box">
+        <strong>Community Engagement Tactics</strong>
+        <ul>
+          <li><strong>Respond Within 2 Hours:</strong> Set phone notifications for comments/DMs during campaign season</li>
+          <li><strong>Ask Questions Weekly:</strong> "What's your biggest concern about [issue]?" — then RESPOND to every comment</li>
+          <li><strong>User-Generated Content:</strong> Repost supporter photos (with permission), create hashtag campaigns</li>
+          <li><strong>Live Q&A Sessions:</strong> Monthly Instagram Live or Facebook Live — announce 24h in advance</li>
+          <li><strong>Local Hashtag Strategy:</strong> Research and use location-specific hashtags consistently</li>
+          <li><strong>Cross-Platform Conversations:</strong> Continue discussions across Facebook, Instagram, and Twitter</li>
+          <li><strong>Email List Building:</strong> "DM me for my weekly newsletter" — convert social followers to email subscribers</li>
+          <li><strong>Collaboration Strategy:</strong> Partner with local influencers, NGOs, and community leaders for content</li>
+        </ul>
+        
+        <strong>Engagement Boost Techniques</strong>
+        <div class="example-box">
+          <button class="copy-btn" onclick="copyToClipboard('engagement-techniques')">📋 Copy</button>
+          <pre id="engagement-techniques">**Call-to-Action Templates:**
+
+1. "What would you do if you were [decision maker] in this situation?"
+2. "Share this if you've experienced [relatable issue]"
+3. "Tag someone who needs to see this"
+4. "Comment below with your [question/opinion/experience]"
+5. "Save this post if you found it helpful"
+6. "Drop a 🔥 if you agree"
+7. "What's your take? Right or wrong?"
+8. "Tell me about your experience with [issue]"
+9. "Which option do you prefer? A or B?"
+10. "Share your story in the comments"
+
+**Storytelling Hooks:**
+- "You won't believe what happened at [location] today..."
+- "Three years ago, [situation]. Today, [outcome]."
+- "Everyone told me [common belief]. Here's why they're wrong..."
+- "The conversation I had with [person] changed everything..."</pre>
+        </div>
+      </div>
+    </details>
+    
+    <details>
+      <summary>Crisis / Issue Response Checklist</summary>
+      <div class="workflow-box">
+        <strong>Rapid Response Protocol (Under 2 Hours)</strong>
+        <div class="workflow-steps">
+          <div class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">Verify facts (yes/no) — if unsure, say "We are looking into this" not speculation</div>
+          </div>
+          <div class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">Draft holding statement (30–60 min)</div>
+          </div>
+          <div class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">Approve with campaign lead, then post & send to media</div>
+          </div>
+          <div class="step">
+            <div class="step-number">4</div>
+            <div class="step-content">Monitor for 24–72 hours and log key mentions/screenshots</div>
+          </div>
+          <div class="step">
+            <div class="step-number">5</div>
+            <div class="step-content">Follow-up longer statement or live Q&A when required</div>
+          </div>
+        </div>
+      </div>
+    </details>
+
   <div class="section highlight">
     <h2>Quick Implementation Guide</h2>
     <div class="tip-box">
@@ -1183,9 +2469,9 @@ BFM 89.9: ask@bfm.my | @BFMradio</pre>
   </div>
 
   <footer class="footnote">
-    <strong>Digital Campaign Toolkit</strong> — Last updated: October 2025. This guide is designed specifically for Malaysian election candidates and political communication. 
+    <strong>Digital Campaign Toolkit</strong> — Last updated: October 2025. This guide is designed specifically for NeoSiswa election candidates and political communication. 
     <br><br>
-    <strong>Prepared for workshop participants by Adam Aiman.</strong>
+    <strong>Prepared by Adam Aiman.</strong>
   </footer>
   
   <a class="top-link" href="#top" title="Back to top">TOP</a>
@@ -1207,26 +2493,96 @@ BFM 89.9: ask@bfm.my | @BFMradio</pre>
       themeIcon.textContent = newTheme === 'dark' ? '☀️' : '🌙';
     });
 
-    // Copy to clipboard functionality
-    function copyToClipboard(elementId) {
+    // Enhanced copy-to-clipboard function with mobile support
+    function copyToClipboard(elementId, button) {
       const element = document.getElementById(elementId);
-      const text = element.textContent;
+      if (!element) return;
       
-      navigator.clipboard.writeText(text).then(() => {
-        // Visual feedback
-        const button = element.parentElement.querySelector('.copy-btn');
-        const originalText = button.textContent;
-        button.textContent = '✅ Copied!';
-        button.style.background = 'rgba(16, 185, 129, 0.2)';
-        
-        setTimeout(() => {
-          button.textContent = originalText;
-          button.style.background = '';
-        }, 2000);
-      }).catch(err => {
-        console.error('Failed to copy text: ', err);
-      });
+      const text = element.textContent || element.innerText;
+      
+      // If button is not provided, try to find it by looking at the calling context
+      if (!button) {
+        button = event ? event.target : null;
+      }
+      
+      // Try modern Clipboard API first (works on HTTPS and localhost)
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => {
+          showCopyFeedback(button);
+        }).catch(() => {
+          // Fallback to older method
+          fallbackCopyTextToClipboard(text, button);
+        });
+      } else {
+        // Fallback for older browsers and non-secure contexts
+        fallbackCopyTextToClipboard(text, button);
+      }
     }
+    
+    // Fallback copy method for mobile browsers
+    function fallbackCopyTextToClipboard(text, button) {
+      const textArea = document.createElement("textarea");
+      textArea.value = text;
+      
+      // Avoid scrolling to bottom
+      textArea.style.position = "fixed";
+      textArea.style.top = "-9999px";
+      textArea.style.left = "-9999px";
+      textArea.style.width = "2em";
+      textArea.style.height = "2em";
+      textArea.style.padding = "0";
+      textArea.style.border = "none";
+      textArea.style.outline = "none";
+      textArea.style.boxShadow = "none";
+      textArea.style.background = "transparent";
+      
+      document.body.appendChild(textArea);
+      textArea.focus();
+      textArea.select();
+      
+      try {
+        const successful = document.execCommand('copy');
+        if (successful) {
+          showCopyFeedback(button);
+        }
+      } catch (err) {
+        console.error('Fallback: Oops, unable to copy', err);
+      }
+      
+      document.body.removeChild(textArea);
+    }
+    
+    // Visual feedback for copy action
+    function showCopyFeedback(button) {
+      if (!button) return;
+      
+      const originalText = button.textContent;
+      button.textContent = '✅ Copied!';
+      button.style.background = 'var(--success)';
+      
+      setTimeout(() => {
+        button.textContent = originalText;
+        button.style.background = '';
+      }, 2000);
+    }
+
+    // Add event listeners to all copy buttons after DOM loads
+    document.addEventListener('DOMContentLoaded', function() {
+      // Add click handlers to all copy buttons
+      document.addEventListener('click', function(e) {
+        if (e.target.classList.contains('copy-btn')) {
+          const onclick = e.target.getAttribute('onclick');
+          if (onclick) {
+            // Extract the ID from the onclick attribute
+            const match = onclick.match(/copyToClipboard\('([^']+)'\)/);
+            if (match) {
+              const elementId = match[1];
+              copyToClipboard(elementId, e.target);
+            }
+          }
+        }
+      });
+    });
 
     // Generate 7-day plan functionality
     function generatePlan() {
@@ -1290,29 +2646,48 @@ BFM 89.9: ask@bfm.my | @BFMradio</pre>
       `;
     }
 
-    // Smooth scroll for anchor links
+    // Enhanced smooth scroll for anchor links with mobile optimization
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
       anchor.addEventListener('click', function (e) {
         e.preventDefault();
         const target = document.querySelector(this.getAttribute('href'));
         if (target) {
-          target.scrollIntoView({
-            behavior: 'smooth',
-            block: 'start'
+          const headerOffset = 80; // Account for any fixed headers
+          const elementPosition = target.getBoundingClientRect().top;
+          const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+          window.scrollTo({
+            top: offsetPosition,
+            behavior: 'smooth'
           });
         }
       });
     });
 
-    // Show/hide back to top button
-    window.addEventListener('scroll', () => {
+    // Enhanced back to top button with better mobile support
+    function updateBackToTopButton() {
       const backToTop = document.querySelector('.top-link');
       if (window.pageYOffset > 300) {
         backToTop.style.opacity = '1';
+        backToTop.style.pointerEvents = 'auto';
       } else {
         backToTop.style.opacity = '0';
+        backToTop.style.pointerEvents = 'none';
+      }
+    }
+
+    // Throttle scroll event for better performance on mobile
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        requestAnimationFrame(updateBackToTopButton);
+        ticking = true;
+        setTimeout(() => { ticking = false; }, 100);
       }
     });
+
+    // Touch event support for mobile
+    document.addEventListener('touchstart', function() {}, { passive: true });
   </script>
 </body>
 </html>
