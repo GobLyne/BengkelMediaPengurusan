@@ -52,9 +52,9 @@
       gap: 1rem;
     }
     
-    h1 small { 
+    .subHeader { 
       display:block; 
-      font-size:.55em; 
+      font-size: 16px;
       font-weight:500; 
       color: var(--muted); 
       margin-top: .35rem; 
@@ -342,8 +342,8 @@
       box-shadow: var(--shadow-lg); 
       transition: all 0.2s ease;
       z-index: 1000;
-      opacity: 0;
-      pointer-events: none;
+      opacity: 1;
+      pointer-events: auto;
     }
     
     .top-link:hover { 
@@ -525,8 +525,8 @@
     <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
       <span id="themeIcon">🌙</span>
     </button>
-    <small>Complete social media & communication guide for election candidates</small>
   </h1>
+  <div class="subHeader">Complete social media & communication guide for election candidates</div>
   
   <nav>
     <strong>Quick Navigation</strong>
@@ -622,7 +622,7 @@
     </div>
     
     <details open>
-      <summary>Module A — Social Media Foundations & Strategy (45–60 minutes)</summary>
+      <summary>Module A — Social Media Foundations & Strategy</summary>
       <ul>
         <li>Understand the role of social media in modern campaigning</li>
         <li>Map audience demographics by platform</li>
@@ -644,7 +644,7 @@ Deliverable: Table showing Platform | Audience | Content Type | Posting Frequenc
     </details>
     
     <details>
-      <summary>Module B — Professional Writing & Messaging (60–75 minutes)</summary>
+      <summary>Module B — Professional Writing & Messaging</summary>
       <ul>
         <li>Write clear, professional press statements</li>
         <li>Craft engaging social media captions</li>
@@ -666,7 +666,7 @@ Topic provided by trainer. Due before next session for feedback.</pre>
     </details>
     
     <details>
-      <summary>Module C — Mobile Video Production Masterclass (90 minutes)</summary>
+      <summary>Module C — Mobile Video Production</summary>
       <ul>
         <li>Master phone-based video creation</li>
         <li>Learn professional lighting and audio techniques</li>
@@ -677,27 +677,23 @@ Topic provided by trainer. Due before next session for feedback.</pre>
         <strong>Equipment Checklist</strong>
         <div class="example-box">
           <button class="copy-btn" onclick="copyToClipboard('equipment-list')">📋 Copy</button>
-          <pre id="equipment-list">Essential (RM 0-100):
+          <pre id="equipment-list">Essential:
 ✓ Your smartphone (fully charged)
-✓ Cleaning cloth for lens
+✓ Power Bank
 ✓ Earphones (for audio monitoring)
+✓ Wireless microphone
 ✓ Free apps: CapCut, Lightroom Mobile
 
-Recommended (RM 100-300):
-✓ Small phone tripod (RM 30-80)
-✓ Clip-on lavalier mic (RM 50-150)
-✓ Portable phone light/ring light (RM 50-150)
-
-Optional (RM 300+):
-✓ Gimbal stabilizer (RM 300-800)
-✓ Wireless lav mic system (RM 300+)
-✓ Professional editing app (LumaFusion RM 100)</pre>
+Recommended (RM 100):
+✓ Small phone tripod (RM 30+)
+✓ Portable phone light/ring light (RM 50+)
+</pre>
         </div>
       </div>
     </details>
     
     <details>
-      <summary>Module D — Feed Strategy & Content Planning (45–60 minutes)</summary>
+      <summary>Module D — Feed Strategy & Content Planning</summary>
       <ul>
         <li>Maintain visual consistency across platforms</li>
         <li>Plan and schedule content calendars</li>
@@ -707,10 +703,10 @@ Optional (RM 300+):
       <div class="workflow-box">
         <strong>Workshop Breakdown:</strong>
         <ul>
-          <li><strong>Visual Branding (15 min):</strong> Colors, fonts, Canva templates, before/after feed examples</li>
-          <li><strong>Content Calendar Lab (20 min):</strong> 7-day & 30-day templates, batching tips, evergreen vs timely balance</li>
-          <li><strong>IG Feed Mapping (15 min):</strong> Preview app demo, grid patterns, plan next 9 posts</li>
-          <li><strong>Scheduling & Automation (10 min):</strong> Later, Buffer, Meta Suite; best post times; stay authentic</li>
+          <li><strong>Visual Branding:</strong> Colors, fonts, Canva templates, before/after feed examples</li>
+          <li><strong>Content Calendar Lab:</strong> 7-day & 30-day templates, batching tips, evergreen vs timely balance</li>
+          <li><strong>IG Feed Mapping:</strong> Preview app demo, grid patterns, plan next 9 posts</li>
+          <li><strong>Scheduling & Automation:</strong> Build-in schedule feature</li>
         </ul>
         
         <strong>Deliverable:</strong>
@@ -735,7 +731,7 @@ Content Types: Educational, Behind-scenes, Event announcement, Community spotlig
     </details>
     
     <details>
-      <summary>Module E — Crisis Response & Media Relations (75–90 minutes)</summary>
+      <summary>Module E — Crisis Response & Media Relations</summary>
       <ul>
         <li>Handle crisis communications professionally</li>
         <li>Respond to negative press coverage</li>
@@ -783,7 +779,7 @@ Content Types: Educational, Behind-scenes, Event announcement, Community spotlig
     </details>
     
     <details>
-      <summary>Bonus Module — Analytics & Continuous Improvement (30 minutes)</summary>
+      <summary>Bonus Module — Analytics & Continuous Improvement</summary>
       <ul>
         <li>Interpret platform analytics confidently</li>
         <li>Use data to guide content decisions</li>
@@ -832,7 +828,8 @@ Content Types: Educational, Behind-scenes, Event announcement, Community spotlig
     </div>
     
     <div class="tip-box">
-      <strong>Pro Tip:</strong> All prompts are optimized for phone use. Copy, paste, and adapt to your specific needs.
+      <strong>Pro Tip:</strong> All prompts are optimized for phone use. Copy, paste, and adapt to your specific needs.<br>
+      <strong>AI App Suggested:</strong> Chatgpt (Caption, Script, Research), Gemini (Real-time Info), DeepSeek (Another Version of Chatgpt)
     </div>
     
     <details open>
@@ -2228,14 +2225,13 @@ Keep it under 300 words."</pre>
           <li><strong>Canva:</strong> Graphics and social media designs</li>
           <li><strong>Lightroom Mobile:</strong> Photo editing</li>
           <li><strong>Google Drive:</strong> Cloud storage and collaboration</li>
-          <li><strong>Grammarly:</strong> Writing assistance</li>
         </ul>
         
-        <strong>Paid Tools (Optional)</strong>
+        <strong>AI Tools</strong>
         <ul>
-          <li><strong>Later/Buffer:</strong> Social media scheduling</li>
-          <li><strong>LumaFusion:</strong> Advanced mobile video editing</li>
-          <li><strong>Adobe Creative Suite:</strong> Professional design tools</li>
+          <li><strong>ChatGPT:</strong> Content generation (captions, scripts, research)</li>
+          <li><strong>Gemini:</strong> Real-time information retrieval</li>
+          <li><strong>DeepSeek:</strong> Another version of ChatGPT</li>
         </ul>
       </div>
     </details>
@@ -2246,22 +2242,40 @@ Keep it under 300 words."</pre>
         <strong>Major News Outlets</strong>
         <div class="example-box">
           <pre><strong>English Media:</strong>
-The Star: news@thestar.com.my | @staronline
-New Straits Times: news@nst.com.my | @NST_Online  
-Malay Mail: editorial@malaymail.com | @MalayMail
+The Star: newsdesk@thestar.com.my | biz@thestar.com.my (Business) | metrodesk@thestar.com.my (Metro)
+New Straits Times: news@nst.com.my | bt@nstp.com.my (Business) | streets@nst.com.my (Lifestyle)
+The Sun: newsdesk@thesundaily.com | sunbiz@thesundaily.com (Business) | sunsport@thesundaily.com (Sports)
+Malay Mail: editor@themalaymailonline.com | @MalayMail
 The Edge: editorial@theedgemalaysia.com | @theedgemalaysia
-Malaysiakini: newsdesk@malaysiakini.com | @malaysiakini
-Free Malaysia Today: editor@freemalaysiatoday.com | @fmtoday
+Free Malaysia Today (FMT): editor@freemalaysiatoday.com | @fmtoday
+Malaysiakini: newsdesk@malaysiakini.com | @malaysiakini (Note: Often uses a contact form on their site)
+The Malaysian Reserve: news@themalaysianreserve.com | @TMReserve
+BERNAMA (News Agency): news@bernama.com | editorsh@bernama.com (General Editors)
 
 <strong>Bahasa Malaysia Media:</strong>
-Utusan Malaysia: utusanp@utusan.com.my | @utusan_malaysia
-Berita Harian: bharian@nstp.com.my | @BHarian
-Harian Metro: hmetro@nstp.com.my | @HMetroMY
-Sinar Harian: digital@sinarharian.com.my | @SinarOnline
+Berita Harian: bhnews@bharian.com.my | rencanabh@bharian.com.my (Features) | bpopular@bharian.com.my (Entertainment)
+Harian Metro: am@hmetro.com.my | rencana@hmetro.com.my (Features) | bisnes@hmetro.com.my (Business)
+Utusan Malaysia: pengarang@utusan.com.my | ekonomi@utusan.com.my (Business) | @utusan_malaysia
+Sinar Harian: editorsh@sinarharian.com.my | @SinarOnline
+Kosmo!: berita@kosmo.com.my | hiburan@kosmo.com.my (Entertainment)
+
+<strong>Chinese Media:</strong>
+Sin Chew Daily: editorial@sinchew.com.my | metro@sinchew.com.my (Metro)
+China Press: newscentre@chinapress.com.my
+Oriental Daily News: news@orientaldaily.com.my | biz@orientaldaily.com.my (Business)
+Nanyang Siang Pau: newseditor@nanyang.com.my
+Guang Ming Daily: news@guangming.com.my
+
+<strong>Tamil Media:</strong>
+Malaysia Nanban: info@nanban.com.my
+Makkal Osai: editor@makkalosai.com.my
 
 <strong>TV/Radio:</strong>
-Astro Awani: newsdesk@astroawani.com | @501Awani
-RTM: webmaster@rtm.gov.my | @rtm_malaysia
+Astro Awani: awanieditors@astro.com.my | bisnesawani@astro.com.my (Business) | @501Awani
+RTM: tvreporter1rtm@gov.my (Chief Reporter) | @rtm_malaysia
+TV3: news@tv3.com.my | @tv3malaysia
+NTV7: news@ntv7.com.my | @ntv7malaysia
+TV9: berita@tv9.com.my | @tv9malaysia
 BFM 89.9: ask@bfm.my | @BFMradio</pre>
         </div>
       </div>
@@ -2474,7 +2488,7 @@ Adjust based on your events & news cycle!</pre>
     <strong>Prepared by Adam Aiman.</strong>
   </footer>
   
-  <a class="top-link" href="#top" title="Back to top">TOP</a>
+  <a class="top-link" href="#workflow" title="Back to Field Workflow">TOP</a>
 
   <script>
     // Theme management
@@ -2662,28 +2676,6 @@ Adjust based on your events & news cycle!</pre>
           });
         }
       });
-    });
-
-    // Enhanced back to top button with better mobile support
-    function updateBackToTopButton() {
-      const backToTop = document.querySelector('.top-link');
-      if (window.pageYOffset > 300) {
-        backToTop.style.opacity = '1';
-        backToTop.style.pointerEvents = 'auto';
-      } else {
-        backToTop.style.opacity = '0';
-        backToTop.style.pointerEvents = 'none';
-      }
-    }
-
-    // Throttle scroll event for better performance on mobile
-    let ticking = false;
-    window.addEventListener('scroll', () => {
-      if (!ticking) {
-        requestAnimationFrame(updateBackToTopButton);
-        ticking = true;
-        setTimeout(() => { ticking = false; }, 100);
-      }
     });
 
     // Touch event support for mobile
